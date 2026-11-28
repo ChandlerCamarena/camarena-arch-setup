@@ -34,3 +34,7 @@ o.undofile       = true
 o.clipboard      = "unnamedplus"
 o.mouse          = "a"
 o.showmode       = false
+
+-- Never execute modelines: files from untrusted sources (e.g., job-pipeline
+-- digests built from scraped postings) could carry option-setting modelines.
+o.modeline       = false
