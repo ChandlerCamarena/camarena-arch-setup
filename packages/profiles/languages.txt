@@ -12,10 +12,13 @@
 # haskell-language-server    - Haskell LSP for Neovim (pulls ~230 small
 #                              haskell-* library packages)
 # typescript-language-server - TS/JS LSP for Neovim
+# rustup           - Rust toolchain manager: rustup default stable, then
+#                    rustup component add rust-analyzer for the Neovim LSP
 cabal-install
 ghc
 go
 haskell-language-server
 nodejs
 npm
+rustup
 typescript-language-server

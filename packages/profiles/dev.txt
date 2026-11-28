@@ -15,10 +15,14 @@
 # valgrind         - memory error/leak detector, relevant given your
 #                    weak spot is C++ specifically
 # github-cli       - gh, GitHub from the terminal
+# uv               - fast Python package/project manager (venvs, pip)
+# python-pipx      - isolated installs of Python CLI apps (pipx)
 direnv
 docker
 docker-compose
 github-cli
 postgresql
+python-pipx
 sqlite
+uv
 valgrind

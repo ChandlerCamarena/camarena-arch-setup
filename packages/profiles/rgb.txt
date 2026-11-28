@@ -3,4 +3,6 @@
 # 06-services.sh only deploy the RGB config and service when openrgb is
 # installed, so skipping this skips all of it. Desktop-only hardware.
 # openrgb          - RGB controller daemon (SDK server) the rgb tool talks to
+# liquidctl        - pump/fan speed and coolant temp for the Commander Core
+liquidctl
 openrgb

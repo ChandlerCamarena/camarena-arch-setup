@@ -3,5 +3,9 @@
 # spotify-launcher - installs/updates Spotify's own client via their
 #                    official distribution mechanism (not a repackaged
 #                    Spotify binary, avoids AUR)
+# libreoffice-fresh - office suite
+# ttf-carlito      - metric-compatible Calibri, so .docx files lay out right
 discord
+libreoffice-fresh
 spotify-launcher
+ttf-carlito

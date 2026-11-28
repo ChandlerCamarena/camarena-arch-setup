@@ -92,15 +92,16 @@ Run from a fresh Arch base install (post-`pacstrap`, post-chroot, already booted
 | Profile | Adds |
 | ------- | ---- |
 | `nvidia` | NVIDIA driver stack (`nvidia-open`, utils, VA-API, PRIME offload) |
-| `personal` | Discord, Spotify |
-| `rgb` | OpenRGB, plus the RGB config and service (`docs/rgb.md`) |
+| `personal` | Discord, Spotify, LibreOffice |
+| `rgb` | OpenRGB, plus the RGB config and service (`docs/rgb.md`); liquidctl for pump/fan control |
 | `gaming` | Steam, gamescope, gamemode, MangoHud, Prism Launcher, Wine |
 | `datum` | Vulkan / Project Datum graphics-driver toolchain (incl. pinned clang21/llvm21) |
-| `languages` | languages beyond base's C/C++/Python: Haskell (ghc, cabal, HLS), Go, Node.js (+ TS language server), PowerShell (Microsoft's release tarball) |
-| `dev` | dev tooling: Docker, valgrind, PostgreSQL, SQLite, gh, direnv |
+| `languages` | languages beyond base's C/C++/Python: Rust (rustup), Haskell (ghc, cabal, HLS), Go, Node.js (+ TS language server), PowerShell (Microsoft's release tarball) |
+| `dev` | dev tooling: Docker, valgrind, PostgreSQL, SQLite, gh, direnv, uv, pipx |
 | `security` | recon/RE/pentest tooling, Burp Suite, Metasploit (built from source; `msfconsole`/`msfvenom`/`msfdb` on PATH) |
 | `media` | recording/streaming tooling |
 | `virt` | QEMU/libvirt/virt-manager, plus what `tools/vm/` needs |
+| `cuda` | CUDA toolkit (several GB; only for compiling GPU code) |
 
 The selection is recorded in `hosts/<hostname>.conf` (e.g. `skip=dev,media,security`), so `update.sh` and later installs on the same machine need no flags. Commit that file; a reinstall of the machine then gets the same selection back automatically. `--skip all` installs base only, `--skip none` everything.
 
@@ -109,7 +110,7 @@ The clone is kept afterwards, since `update.sh` runs from it. Add `--delete-repo
 ## Updating an existing machine
 
     ./update.sh                     # uses hosts/<hostname>.conf
-    ./update.sh --skip dev,media    # change this machine's selection
+    ./update.sh --skip dev,media    # change this machine's selection (recorded once the run succeeds)
 
 `update.sh` reconciles a live machine against the repo, in this order: fast-forward pull, package-list review, `pacman -Syu`, package and pinned-source sync, then the dotfiles and services stages.
 
@@ -121,7 +122,7 @@ The clone is kept afterwards, since `update.sh` runs from it. Add `--delete-repo
 
 List edits land in the working tree; commit them (the next `update.sh` refuses a dirty tree).
 
-**Dotfiles.** Every file the dotfiles stage installs is recorded in `~/.local/state/camarena-arch-setup/managed-files`. On the next run those files are overwritten in place (no `.bak`), and any the repo no longer ships are deleted. Files the repo never installed (shell history, oh-my-zsh's cache, Vivaldi profile, GTK bookmarks) are never touched, and an unmanaged file that would be overwritten with different content is still backed up to `<path>.bak.<timestamp>`.
+**Dotfiles.** Every file the dotfiles stage installs is recorded, with its sha256, in `~/.local/state/camarena-arch-setup/managed-files`. On the next run a file still matching its recorded hash is overwritten in place (no `.bak`), and one the repo no longer ships is deleted. A file edited in place since (hash mismatch), or one the repo never installed that would be overwritten with different content, is moved to `<path>.bak.<timestamp>` first, and the run ends with a warning listing them, so a live edit is never silently lost. Files the repo doesn't ship (shell history, oh-my-zsh's cache, Vivaldi profile, GTK bookmarks) are never touched. `tools/drift-check.sh` shows such edits before an update: it classifies every managed file as identical, stale (an older repo version), edited locally, or conflicting (edited locally and changed in the repo).
 
 ## Testing in a VM
 

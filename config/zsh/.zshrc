@@ -125,6 +125,9 @@ HISTFILE="$ZDOTDIR/.zsh_history"
 export PKG_CONFIG_PATH="/usr/local/lib/pkgconfig:$PKG_CONFIG_PATH"
 export PATH="$HOME/.local/bin:$PATH"
 
+# z <part of a dir name> jumps to it; zi picks interactively
+command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
+
 # RGB profiles (declarative, see ~/.config/rgb/profiles and `rgb --help`)
 alias lightsoff='rgb off'
 alias lightson='rgb purple'

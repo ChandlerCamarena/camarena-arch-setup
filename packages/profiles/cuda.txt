@@ -1,0 +1,6 @@
+# cuda.txt
+# CUDA toolkit (nvcc, libraries) for compiling GPU code. Several GB, so its
+# own profile: skip it on machines that only need the driver. Not needed
+# for PyTorch pip wheels, which bundle their own CUDA runtime.
+# cuda             - NVIDIA's GPU programming toolkit
+cuda

@@ -21,8 +21,10 @@
 #                    separately from ruby)
 # libpcap          - headers for Metasploit's pcaprub gem (native build)
 # postgresql       - Metasploit's database backend (msfdb)
+# hping            - craft TCP/UDP/ICMP packets (firewall rule testing)
 binwalk
 hashcat
+hping
 john
 libpcap
 nmap

@@ -9,10 +9,12 @@
 # prismlauncher    - Minecraft instance manager/launcher
 # wine             - Windows binary compatibility, used here for
 #                    non-Steam/non-Proton Windows game and launcher support
+# protontricks     - winetricks for a Proton prefix (per-game DLLs/fixes)
 gamemode
 gamescope
 lib32-mangohud
 mangohud
 prismlauncher
+protontricks
 steam
 wine
