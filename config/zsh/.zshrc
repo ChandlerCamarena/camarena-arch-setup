@@ -116,6 +116,8 @@ HISTFILE="$ZDOTDIR/.zsh_history"
   alias nano=nvim
   alias ...="cd ../.."
   alias c="wl-copy"
+  # Only on machines that have a ComfyUI checkout
+  [[ -d ~/AI/ComfyUI ]] && alias comfy='cd ~/AI/ComfyUI && source venv/bin/activate && python main.py --enable-manager'
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f "$ZDOTDIR/.p10k.zsh" ]] || source "$ZDOTDIR/.p10k.zsh"
@@ -126,3 +128,6 @@ export PATH="$HOME/.local/bin:$PATH"
 # RGB profiles (declarative, see ~/.config/rgb/profiles and `rgb --help`)
 alias lightsoff='rgb off'
 alias lightson='rgb purple'
+
+# virsh/virt-manager talk to the system libvirtd, not a per-user session
+export LIBVIRT_DEFAULT_URI=qemu:///system

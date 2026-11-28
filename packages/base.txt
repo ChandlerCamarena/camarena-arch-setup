@@ -90,6 +90,7 @@ slurp
 snap-pac
 snapper
 socat
+sound-theme-freedesktop
 stylua
 sudo
 thunar

@@ -21,6 +21,7 @@ PanelWindow {
     focusable: false
 
     property bool shown: false
+    visible: shown
 
     Connections {
         target: Modules.VolumeState

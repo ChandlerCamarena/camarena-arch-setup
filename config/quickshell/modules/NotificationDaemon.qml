@@ -34,7 +34,13 @@ Item {
 
     Process {
         id: alertSoundProc
-        command: ["pw-play", Quickshell.env("HOME") + "/.config/quickshell/sounds/mgs-alert.wav"]
+        // sounds/ is gitignored (the alert is a copyrighted game sound), so
+        // a fresh machine falls back to the freedesktop theme's warning
+        // sound (sound-theme-freedesktop, base.txt).
+        command: ["sh", "-c",
+            "f=\"$HOME/.config/quickshell/sounds/mgs-alert.wav\"; " +
+            "[ -f \"$f\" ] || f=/usr/share/sounds/freedesktop/stereo/dialog-warning.oga; " +
+            "exec pw-play \"$f\""]
     }
 
     function markAllRead() {

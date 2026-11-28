@@ -1,5 +1,20 @@
 local theme = require("modules/theme")
 
+-- The nvidia kernel module exposes this file only while it is loaded, so
+-- the NVIDIA-only workarounds below stay off on AMD/Intel machines.
+local function nvidia_loaded()
+  local f = io.open("/sys/module/nvidia/version", "r")
+  if f then f:close() return true end
+  return false
+end
+local NVIDIA = nvidia_loaded()
+
+-- XWayland pointer desync workaround (camera snapping down on click in
+-- Proton games). PROTON_ENABLE_WAYLAND=1 in config/environment.d/proton.conf
+-- fixed the same bug a different way, and this is the suspect for XWayland
+-- click offsets in popups (LinkedIn). Flip to false to test without it.
+local XWAYLAND_ZERO_SCALING = true
+
 hl.config({
 
   -- --------------------------------------------------------
@@ -138,6 +153,13 @@ hl.config({
   },
 
   -- --------------------------------------------------------
+  -- XWAYLAND
+  -- --------------------------------------------------------
+  xwayland = {
+    force_zero_scaling = XWAYLAND_ZERO_SCALING,
+  },
+
+  -- --------------------------------------------------------
   -- DWINDLE
   -- --------------------------------------------------------
   dwindle = {
@@ -155,3 +177,17 @@ hl.config({
   },
 
 })
+
+-- --------------------------------------------------------
+-- NVIDIA ONLY
+-- hl.config() merges, so this layers on top of the table above.
+--   direct_scanout = 0       : direct scanout shows black fullscreen games
+--   no_hardware_cursors=true : the hardware cursor plane glitches feed bad
+--                              pointer samples to XWayland
+-- --------------------------------------------------------
+if NVIDIA then
+  hl.config({
+    render = { direct_scanout      = 0 },
+    cursor = { no_hardware_cursors = true },
+  })
+end

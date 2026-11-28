@@ -4,6 +4,11 @@ config/Surfshark/
 config/zsh/.zsh_history
 config/zsh/.zcompdump-*
 
+# Per-machine: copyrighted alert sound (see NotificationDaemon.qml) and the
+# packages tools/sync-packages.sh was told to leave alone on this host
+config/quickshell/sounds/
+packages/ignored.txt
+
 # Local notes, not part of the repo
 LESSONS.md
 

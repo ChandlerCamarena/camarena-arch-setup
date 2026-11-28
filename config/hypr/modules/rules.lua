@@ -123,3 +123,20 @@ hl.window_rule({
   move = {"monitor_w-320", "20"},
   size = {"300", "100"},
 })
+
+-- DOOM Eternal (modded): fixed full-monitor floating window so the layout never resizes it
+hl.window_rule({
+  match       = { class = "^steam_app_782330$" },
+  float       = true,
+  size        = {"monitor_w", "monitor_h"},
+  move        = {"0", "0"},
+  border_size = 0,
+})
+
+-- Launcher: natural size, placed after the class rule so it overrides it
+hl.window_rule({
+  match = { class = "^steam_app_782330$", title = "^DOOM Eternal Launcher.*" },
+  float = true,
+  size  = {"1670", "1000"},
+  move  = {"445", "220"},
+})

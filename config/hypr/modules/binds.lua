@@ -28,7 +28,7 @@ hl.bind(M .. " + semicolon", hl.dsp.exec_cmd("sh -c 'GDK_BACKEND=wayland vivaldi
 -- WINDOW MANAGEMENT
 -- --------------------------------------------------------
 hl.bind(M .. " + A",     hl.dsp.window.close())
-hl.bind(M .. " + F",     hl.dsp.window.fullscreen())
+hl.bind(M .. " + F",     hl.dsp.window.fullscreen({ mode = 0 }))
 hl.bind(M .. " + SPACE", hl.dsp.window.float({ action = "toggle" }))
 
 

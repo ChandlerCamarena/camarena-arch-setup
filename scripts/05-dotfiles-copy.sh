@@ -50,6 +50,7 @@ else
 fi
 
 copy_plain "$CONFIG_SRC/mimeapps.list" "$HOME/.config/mimeapps.list"
+copy_plain "$CONFIG_SRC/environment.d/." "$HOME/.config/environment.d"
 copy_plain "$CONFIG_SRC/git/."         "$HOME/.config/git"
 copy_plain "$CONFIG_SRC/zsh/."         "$HOME/.config/zsh"
 
