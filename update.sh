@@ -74,7 +74,7 @@ if ! git pull --ff-only; then
     exit 1
 fi
 
-resolve_profiles "${PROFILE_ARGS[@]}"
+CAS_DEFER_HOST_WRITE=1 resolve_profiles "${PROFILE_ARGS[@]}"
 
 # ---------------------------------------------------------------------------
 log "Running preflight checks..."
@@ -107,6 +107,11 @@ log "Refreshing services and SDDM theme..."
 bash "$SCRIPT_DIR/scripts/06-services.sh"
 
 # ---------------------------------------------------------------------------
+# Only now that every stage succeeded (see CAS_DEFER_HOST_WRITE above)
+if [[ ${#PROFILE_ARGS[@]} -gt 0 ]]; then
+    write_host_conf
+fi
+
 if [[ -n "$(git -C "$SCRIPT_DIR" status --porcelain -- packages/ hosts/)" ]]; then
     log "Package lists / host selection changed during this update; commit them (the next update.sh refuses a dirty tree):"
     git -C "$SCRIPT_DIR" status --short -- packages/ hosts/

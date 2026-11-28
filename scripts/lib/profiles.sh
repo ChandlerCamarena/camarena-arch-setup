@@ -52,6 +52,19 @@ expand_profiles() {
     done
 }
 
+# Selection from the last --skip/--only, waiting to be recorded
+PENDING_SKIP=""
+
+write_host_conf() {
+    mkdir -p "$(dirname "$HOST_CONF")"
+    cat > "$HOST_CONF" <<EOF
+# Package profiles NOT installed on $(uname -n). Written by install.sh /
+# update.sh --skip/--only; edit by hand or rerun with new flags. Commit it.
+skip=$PENDING_SKIP
+EOF
+    log "Recorded profile selection in ${HOST_CONF#"$PROFILES_REPO"/}"
+}
+
 # resolve_profiles [--skip csv | --only csv]
 # Exports CAS_PROFILES (space-separated active profiles). With a flag, the
 # selection is written to the host file; without, the host file is read.
@@ -85,13 +98,11 @@ resolve_profiles() {
     esac
 
     if [[ -n "$mode" ]]; then
-        mkdir -p "$(dirname "$HOST_CONF")"
-        cat > "$HOST_CONF" <<EOF
-# Package profiles NOT installed on $(uname -n). Written by install.sh /
-# update.sh --skip/--only; edit by hand or rerun with new flags. Commit it.
-skip=$(IFS=,; echo "${skip[*]}")
-EOF
-        log "Recorded profile selection in ${HOST_CONF#"$PROFILES_REPO"/}"
+        PENDING_SKIP="$(IFS=,; echo "${skip[*]}")"
+        # update.sh sets this: it records the selection only after a run
+        # that finished, so a run that dies halfway leaves the tree clean
+        # and the next update.sh isn't refused over a half-applied flag.
+        [[ -n "${CAS_DEFER_HOST_WRITE:-}" ]] || write_host_conf
     fi
 
     local active=()
