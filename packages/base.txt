@@ -81,6 +81,7 @@ qt6-declarative
 qt6-svg
 qt6-wayland
 qutebrowser
+reflector
 rofi
 ruff
 sddm
