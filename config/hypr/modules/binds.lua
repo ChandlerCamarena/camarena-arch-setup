@@ -23,7 +23,9 @@ hl.bind(M .. " + S",      hl.dsp.exec_cmd("spotify-launcher"))
 hl.bind(M .. " + Q",      hl.dsp.exec_cmd("discord"))
 hl.bind(M .. " + z",      hl.dsp.exec_cmd("qs ipc call powermenu toggle"))
 
-hl.bind(M .. " + semicolon", hl.dsp.exec_cmd("sh -c 'GDK_BACKEND=wayland vivaldi --ozone-platform=wayland --enable-features=WaylandFractionalScaleV1'"))
+-- Through vivaldi-rice.sh so the active rice is applied before Vivaldi
+-- starts; browser flags live in ~/.config/vivaldi-stable.conf.
+hl.bind(M .. " + semicolon", hl.dsp.exec_cmd("sh -c 'GDK_BACKEND=wayland exec ~/.config/hypr/scripts/vivaldi/vivaldi-rice.sh launch'"))
 -- --------------------------------------------------------
 -- WINDOW MANAGEMENT
 -- --------------------------------------------------------

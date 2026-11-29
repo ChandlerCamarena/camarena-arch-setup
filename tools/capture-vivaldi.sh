@@ -2,8 +2,10 @@
 # capture-vivaldi.sh - manual tool, NOT run by install.sh.
 # Run this by hand whenever you want the repo's tracked Vivaldi config
 # to reflect your current live browser tuning. Overwrites
-# config/vivaldi/{Preferences,Bookmarks} in the repo working tree --
-# review the diff and commit deliberately, don't blind-commit.
+# config/vivaldi/Preferences in the repo working tree (and Bookmarks only
+# with --bookmarks: the repo is public and bookmark URLs can carry tokens).
+# Review the diff and commit deliberately, don't blind-commit.
+#   Usage: tools/capture-vivaldi.sh [--bookmarks]
 
 set -euo pipefail
 
@@ -30,13 +32,13 @@ mkdir -p "$DEST"
 # and add its top-level (or vivaldi.<key>) section below.
 log "Extracting allowlisted settings from Preferences..."
 python3 -I - "$VIVALDI_PROFILE/Preferences" "$DEST/Preferences" <<'PY'
-import json, sys
+import json, os, sys
 TOP = ["default_search_provider", "default_search_provider_data",
        "intl", "spellcheck", "webkit"]
 VIVALDI = ["address_bar", "appearance", "auto_hide", "bookmarks",
            "chained_commands", "context_dialogs", "downloads", "layouts",
            "panels", "privacy", "quick_commands", "settings", "startpage",
-           "startup", "system", "tabs", "theme", "themes", "toolbars",
+           "startup", "status_bar", "system", "tabs", "theme", "themes", "toolbars",
            "translate", "workspaces"]
 src, dest = sys.argv[1:]
 with open(src) as f:
@@ -44,13 +46,35 @@ with open(src) as f:
 out = {k: prefs[k] for k in TOP if k in prefs}
 viv = prefs.get("vivaldi", {})
 out["vivaldi"] = {k: viv[k] for k in VIVALDI if k in viv}
+# Owned by config/hypr/scripts/vivaldi/vivaldi-rice.sh, which rewrites them
+# from the active rice on every launch. Captured, they'd pin one rice's
+# colors and an absolute /home/<user> path into the repo.
+v = out["vivaldi"]
+v.get("appearance", {}).pop("css_ui_mods_directory", None)
+themes = v.get("themes", {})
+if "user" in themes:
+    themes["user"] = [t for t in themes["user"] if t.get("id") != "rice-managed"]
+if themes.get("current") == "rice-managed":
+    themes.pop("current")
+v.get("theme", {}).pop("schedule", None)
+# Last line of defence for a public repo: no home paths, no username.
+text = json.dumps(out)
+home, user = os.path.expanduser("~"), os.environ.get("USER", "")
+for needle in filter(None, [home, "/home/", user]):
+    if needle in text:
+        sys.exit(f"capture-vivaldi: refusing to write, {needle!r} appears in the "
+                 "captured settings. Locate it with: grep -o '.\\{60\\}"
+                 f"{needle}' ~/.config/vivaldi/Default/Preferences, then drop or "
+                 "strip that key here.")
 with open(dest, "w") as f:
     json.dump(out, f, indent=2, sort_keys=True)
     f.write("\n")
 PY
 log "Wrote $DEST/Preferences"
 
-if [[ -f "$VIVALDI_PROFILE/Bookmarks" ]]; then
+if [[ "${1:-}" != --bookmarks ]]; then
+    log "Bookmarks not captured (pass --bookmarks to copy them, whole, into a public repo)."
+elif [[ -f "$VIVALDI_PROFILE/Bookmarks" ]]; then
     cp "$VIVALDI_PROFILE/Bookmarks" "$DEST/Bookmarks"
     log "Wrote $DEST/Bookmarks"
 else
@@ -59,4 +83,3 @@ fi
 
 log "Capture complete. Review the diff in config/vivaldi/ before committing."
 log "Extension IDs are NOT auto-captured -- edit config/vivaldi/extensions.txt by hand."
-log "Bookmarks are copied whole: this is a public repo, so prune anything private first."

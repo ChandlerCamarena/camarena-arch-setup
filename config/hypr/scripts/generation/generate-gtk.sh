@@ -1,36 +1,8 @@
 #!/usr/bin/env bash
 # generate-gtk.sh
-# Reads ~/.config/hypr/theme.json, substitutes tokens in the
-# gtk-template.css, writes the result to ~/.config/gtk-3.0/gtk.css.
+# Renders gtk-template.css from theme.json into ~/.config/gtk-3.0/gtk.css
+# (Thunar and every other GTK3 app). Token rules: render-template.sh.
 set -euo pipefail
-
-THEME_JSON="$HOME/.config/hypr/theme.json"
-TEMPLATE="$HOME/.config/gtk-3.0/gtk-template.css"
-OUTPUT="$HOME/.config/gtk-3.0/gtk.css"
-
-if [[ ! -f "$THEME_JSON" ]]; then
-  echo "generate-gtk.sh: $THEME_JSON not found" >&2
-  exit 1
-fi
-if [[ ! -f "$TEMPLATE" ]]; then
-  echo "generate-gtk.sh: $TEMPLATE not found" >&2
-  exit 1
-fi
-
-mapfile -t pairs < <(jq -r '
-  paths(scalars) as $p | "\($p | join(".")) = \(getpath($p))"
-' "$THEME_JSON")
-
-tmp="$(mktemp)"
-cp "$TEMPLATE" "$tmp"
-
-for line in "${pairs[@]}"; do
-  key="${line%% = *}"
-  val="${line#* = }"
-  flat_key="${key//./_}"
-  flat_key="${flat_key#colors_}"
-  sed -i "s|{{${flat_key}}}|${val}|g" "$tmp"
-done
-
-mv "$tmp" "$OUTPUT"
-echo "generate-gtk.sh: wrote $OUTPUT"
+exec "$HOME/.config/hypr/scripts/generation/render-template.sh" \
+  "$HOME/.config/gtk-3.0/gtk-template.css" \
+  "$HOME/.config/gtk-3.0/gtk.css"

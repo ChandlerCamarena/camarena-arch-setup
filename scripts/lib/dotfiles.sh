@@ -29,6 +29,9 @@ DOTFILE_DIRS=(
 DOTFILE_FILES=(
     "mimeapps.list|$HOME/.config/mimeapps.list"
     "vivaldi-stable.conf|$HOME/.config/vivaldi-stable.conf"
+    # File, not directory: ~/.config/vivaldi-mods also holds generated
+    # rice.css/darkreader.json and your private darkreader-base.json.
+    "vivaldi-mods/rice.css.tpl|$HOME/.config/vivaldi-mods/rice.css.tpl"
     "systemd/user/ssh-agent.service|$HOME/.config/systemd/user/ssh-agent.service"
 )
 

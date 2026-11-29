@@ -745,14 +745,7 @@
         "position": 0
       }
     },
-    "theme": {
-      "schedule": {
-        "o_s": {
-          "dark": "Vivaldi2",
-          "light": "Vivaldi9"
-        }
-      }
-    },
+    "theme": {},
     "themes": {
       "system": [
         {

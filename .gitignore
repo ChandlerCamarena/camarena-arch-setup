@@ -26,3 +26,11 @@ config/nvim/lua/theme-colors.lua
 config/gtk-3.0/gtk.css
 config/hypr/hyprlock.conf
 config/rofi/colors/retrowave.rasi
+
+# Vivaldi rice (config/hypr/scripts/vivaldi/vivaldi-rice.sh): generated
+# outputs, a private Dark Reader export with per-site lists, and the
+# pristine profile backups the script keeps. None belong in the repo.
+config/vivaldi-mods/rice.css
+config/vivaldi-mods/darkreader.json
+config/vivaldi-mods/darkreader-base.json
+*.rice-orig

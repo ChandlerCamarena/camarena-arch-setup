@@ -8,8 +8,12 @@ Tick items off here (or delete them) in the same commit that does them.
 - [ ] **Roll out the ssh-agent + dotfiles-map change** on each machine: `./update.sh`, then log out and back in (environment.d is only read at login). Check: `systemctl --user is-active ssh-agent`, `echo $SSH_AUTH_SOCK` ends in `ssh-agent.socket`, first `git pull` asks for the passphrase, the second doesn't.
 - [ ] Delete the old `Host github.com` block from `~/.ssh/config` on each machine; `~/.ssh/config.d/github.conf` replaces it. Keep anything private (homelab hosts) in `~/.ssh/config`, it never goes in the repo.
 - [ ] Delete `~/.config/vivaldi-flags.conf`: Arch's `vivaldi` wrapper only reads `vivaldi-stable.conf`, so it does nothing.
-- [ ] **Vivaldi:** configure it on prometheus, run `tools/capture-vivaldi.sh`, review the diff, commit. Capture is an allowlist now; add a key to it if a setting you changed doesn't show up.
-- [ ] `config/vivaldi/Bookmarks` is public: prune anything private before the next capture.
+- [ ] **Vivaldi rice rollout on prometheus**: after `./update.sh`, delete the copies the tarball put in the old flat location (`~/.config/hypr/scripts/{vivaldi-rice,render-template,generate-thunar-css,generate-vivaldi-css}.sh`; drift-check lists them as LIVE-ONLY), then quit Vivaldi and run `~/.config/hypr/scripts/vivaldi/vivaldi-rice.sh render` once so the launcher override points at the new path. `status` should show the new path on the `launcher:` line.
+- [ ] Clean up the accidental tarball extraction in `~`: `~/config`, `~/scripts`, `~/README.md` (check `~/README.md` isn't something of yours first).
+- [ ] **Vivaldi settings:** capture with `tools/capture-vivaldi.sh`, review the diff, commit. Capture is an allowlist; if a setting you changed doesn't show up, find its key (paths only: compare `Preferences.rice-orig` with `Preferences`) and add its section.
+- [ ] **Bookmarks: decide** sanitized-public, `age`-encrypted, or Vivaldi Sync. Until then `config/vivaldi/Bookmarks` (182 entries, public) stays as is, and is NOT refreshed by capture-vivaldi.sh's whole-file copy until that decision.
+- [ ] **Vivaldi rice visual check** on the real browser: tabs, address bar dropdown, Quick Commands, menus, start page. Fix selectors via `vivaldi-rice.sh inspect`. Nothing has been looked at on real Vivaldi yet.
+- [ ] Laptop: launch Vivaldi once, quit, `vivaldi-rice.sh setup`, Dark Reader import.
 - [ ] The old full `config/vivaldi/Preferences` (sessions, sign-in/sync state, save-file paths) is still in git history. Decide whether to scrub it (`git filter-repo --path config/vivaldi/Preferences --invert-paths`, then re-add the current file and force-push) or accept it.
 - [ ] Delete dead remote branches: `dev` (August, never merged), `repo-overhaul` and `bump-sources` (both merged).
 - [ ] Run `tools/drift-check.sh` on prometheus and triage every UNMANAGED entry: add it to `scripts/lib/dotfiles.sh` + `config/`, or to `tools/drift-ignore.txt`. Expected candidates: `xfce4` (Thunar's own settings live in `xfconf/xfce-perchannel-xml/thunar.xml`), `yazi` (`yazi.toml`/`keymap.toml` if hand-written), `mpv`, `wireplumber` (any Bluetooth fixes), `xdg-desktop-portal` (`portals.conf`), `autostart`, `job-pipeline`.
@@ -37,6 +41,9 @@ Tick items off here (or delete them) in the same commit that does them.
 - [ ] **Preflight checks in `00-preflight.sh`**: btrfs root on `@`, the expected subvolumes, no `subvolid=` in fstab, systemd-boot, NetworkManager — fail before stage 01 instead of halfway through.
 
 ## Polish
+
+- [ ] `vivaldi-rice.sh`: `is_running` matches any `vivaldi-bin`, so a running Vivaldi Snapshot blocks applying to Stable; `launch` swallows apply errors silently; `render-template.sh` can't handle multi-line values; the blanket `#browser *` border-radius rule will look wrong on a rounded rice.
+- [ ] Dark Reader import is manual after every switch (extension storage has no external write path). Real fix is a file-driven replacement; cheap fix is rendering a copy into `~/Downloads`.
 
 - [ ] `config/hypr/modules/monitors.lua` still writes a debug log to `/tmp/monitor-scale-debug.log` on every monitor event; remove it or gate it behind a flag.
 - [ ] Run Quickshell as a systemd user service (via uwsm) instead of `quickshell &` in `autostart.lua`, so it restarts if it crashes.

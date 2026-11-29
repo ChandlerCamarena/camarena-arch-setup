@@ -15,7 +15,7 @@ Automates full reproduction of a Hyprland + Quickshell desktop, from a bare Arch
 - **Shell environment**: zsh as the login shell, oh-my-zsh + powerlevel10k (both pinned), `ZDOTDIR` relocated to `~/.config/zsh`
 - **Languages**: C, C++ (gcc, clang) and Python everywhere; Rust (rustup), Go, Node.js with the `languages` profile
 - **File management**: Yazi (terminal), Thunar (GUI)
-- **Browsers**: Vivaldi (native Wayland via `config/vivaldi-stable.conf`; settings seeded from an allowlisted capture, see Vivaldi below), LibreWolf, qutebrowser
+- **Browsers**: Vivaldi (native Wayland, follows the active rice, settings seeded from an allowlisted capture; see Vivaldi below), LibreWolf, qutebrowser
 - **Launcher**: Rofi, custom retrowave-themed launcher (Alt + h/j/k/l, Alt + d/u vim motions, matching Kitty) and power menu
 - **Communication**: Teams (Flatpak), Discord and Spotify (`personal` profile)
 - **Gaming**: Steam, MangoHud, gamescope (multilib, `gaming` profile)
@@ -133,7 +133,34 @@ List edits land in the working tree; commit them (the next `update.sh` refuses a
 
 ## Vivaldi
 
-Flags (native Wayland) live in `config/vivaldi-stable.conf`, the file Arch's `vivaldi` wrapper reads (`vivaldi-flags.conf` is not read). Settings: tune Vivaldi, then `tools/capture-vivaldi.sh` writes `config/vivaldi/Preferences` from an **allowlist** of settings sections (appearance, tabs, toolbars, panels, quick commands, themes, search engines and so on). Everything else in a live `Preferences` is browser state (sessions, sign-in, sync, recent paths), which doesn't belong in a public repo. `05` seeds a profile only when none exists, so it never clobbers a live one. `Bookmarks` is copied whole and extensions are force-installed by policy from `config/vivaldi/extensions.txt`.
+**Flags** (native Wayland, fractional scaling) live in `config/vivaldi-stable.conf`, the file Arch's `vivaldi` wrapper reads on every launch path (`vivaldi-flags.conf` is not read).
+
+**Settings**: tune Vivaldi, then `tools/capture-vivaldi.sh` writes `config/vivaldi/Preferences` from an **allowlist** of settings sections (appearance, tabs, toolbars, panels, status bar, quick commands, themes, search engines and so on). Everything else in a live `Preferences` is browser state (sessions, sign-in, sync, recent paths), which doesn't belong in a public repo. The keys `vivaldi-rice.sh` manages are stripped too, and the capture refuses to write anything containing your home path or username. `05` seeds a profile only when none exists, so it never clobbers a live one. Extensions are force-installed by policy from `config/vivaldi/extensions.txt`.
+
+**Rice**: Vivaldi follows the active rice in three layers, all driven by `config/hypr/scripts/vivaldi/vivaldi-rice.sh`:
+
+| Layer | What it covers | Source | How it applies |
+|---|---|---|---|
+| UI mod | Tabs, toolbars, address bar, panels, popups, Quick Commands, start page, settings | `config/vivaldi-mods/rice.css.tpl` rendered to `~/.config/vivaldi-mods/rice.css` | Vivaldi loads it at startup (Custom UI Modifications) |
+| Vivaldi theme | Native menus, first paint, anything the CSS cannot reach | Generated from `theme.json` | Written into the profile's `Preferences` as theme `Rice: <name>` |
+| Web pages | Site content | `~/.config/vivaldi-mods/darkreader.json` | Imported into Dark Reader by hand |
+
+The UI mod uses the same design language as the Quickshell `BevelPanel`: square, two-tone bevels (top/left = `*_light`, bottom/right = `*_dark`), hard offset shadows, coral for active/focus, cyan for selection, stepped transitions. The start page is a pure-CSS city pop sunset built from the palette, so every rice gets its own. Templates are rendered by `config/hypr/scripts/generation/render-template.sh`, shared with `generate-gtk.sh`; it fails rather than writing a file with unresolved `{{tokens}}`, so a rice missing a key is caught at switch time.
+
+`switch.sh` runs `vivaldi-rice.sh render` on every rice switch (and so on every `install.sh`/`update.sh`): it renders the CSS and the Dark Reader file, refreshes the launcher override `~/.local/share/applications/vivaldi-stable.desktop` (its `Exec=` goes through `vivaldi-rice.sh launch`, so menu launches and links from `mimeapps.list` apply the rice first), and writes the theme into the profile if Vivaldi is closed. If it's open you get a notification and the theme applies on the next launch; `VIVALDI_RICE_RESTART=1` closes it gracefully, applies and relaunches instead. The `Super + ;` bind launches through the same script.
+
+**Once per machine**, after Vivaldi has been launched once and fully quit (`pgrep -x vivaldi-bin` prints nothing):
+
+    ~/.config/hypr/scripts/vivaldi/vivaldi-rice.sh setup
+
+This enables the CSS mods flag, points Vivaldi at `~/.config/vivaldi-mods`, hides the status bar and applies the rice. Then install Dark Reader and import `~/.config/vivaldi-mods/darkreader.json` (Dark Reader > Settings > Manage settings > Import; `.config` is hidden, so press Ctrl+L in the file picker and paste the path). Repeat the import after a rice switch. To keep your own Dark Reader site lists across switches, export them once to `~/.config/vivaldi-mods/darkreader-base.json` (gitignored); the generator then only replaces its colors.
+
+**Constraints**
+
+- Vivaldi rewrites `Preferences` on exit, so the profile is only edited while Vivaldi is fully closed. The first edit keeps a pristine `*.rice-orig` backup next to each file; restoring it (Vivaldi closed) undoes every change since, not just the rice keys.
+- Applying a rice sets `vivaldi.theme.schedule.enabled` to `off`. Vivaldi's default (`system`) picks a light/dark theme itself and would ignore the rice.
+- Selectors target Vivaldi 8.0 internals, which change between releases. If part of the UI stops theming after an update, run `vivaldi-rice.sh inspect`, open `vivaldi://inspect/#apps`, inspect `window.html`, and fix the selector in `rice.css.tpl`.
+- `vivaldi-rice.sh status` shows the flag, mods folder, active theme, schedule and launcher.
 
 ## Testing in a VM
 
@@ -186,7 +213,7 @@ Neovim with lazy.nvim (plugins pinned in `config/nvim/lazy-lock.json`) and nativ
 
 ## Theme
 
-Everything visual — Hyprland borders/gaps, Quickshell panels, Yazi, Kitty, Neovim, GTK apps, Rofi (`generate-rofi.sh` → `retrowave.rasi`, plus the clipboard picker), RGB (`rgb theme`), and the SDDM login screen — reads from a single source of truth: the active rice's `theme.json` (default: `config/rices/retrowave/theme.json`). Each consumer has a thin generator/loader that reads this file and produces its native config format.
+Everything visual — Hyprland borders/gaps, Quickshell panels, Yazi, Kitty, Neovim, GTK apps, Vivaldi (UI, theme and a Dark Reader file), Rofi (`generate-rofi.sh` → `retrowave.rasi`, plus the clipboard picker), RGB (`rgb theme`), and the SDDM login screen — reads from a single source of truth: the active rice's `theme.json` (default: `config/rices/retrowave/theme.json`). Each consumer has a thin generator/loader that reads this file and produces its native config format.
 
 ### Palette
 

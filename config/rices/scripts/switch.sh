@@ -49,6 +49,12 @@ for g in yazi kitty nvim gtk rofi; do
     bash "$GEN/generate-$g.sh"
 done
 
+# Vivaldi: UI mod CSS, Dark Reader file and launcher always; the theme
+# goes into the profile only while Vivaldi is closed (it rewrites
+# Preferences on exit), otherwise on its next launch. Non-fatal: a broken
+# Vivaldi shouldn't block the rest of the switch.
+bash "$HYPR/scripts/vivaldi/vivaldi-rice.sh" render || log "WARNING: Vivaldi render failed, see above"
+
 if [[ -x "$rice/apply.sh" ]]; then
     log "Running $name/apply.sh..."
     "$rice/apply.sh"
