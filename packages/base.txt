@@ -8,6 +8,7 @@
 # lives in profiles/datum.txt, more languages in profiles/languages.txt.
 # Official repos only (verify-repo.sh checks).
 7zip
+age
 alsa-utils
 aria2
 base

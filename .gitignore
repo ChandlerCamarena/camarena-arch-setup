@@ -34,3 +34,7 @@ config/vivaldi-mods/rice.css
 config/vivaldi-mods/darkreader.json
 config/vivaldi-mods/darkreader-base.json
 *.rice-orig
+
+# Vivaldi bookmarks are committed only as config/vivaldi/Bookmarks.age
+# (tools/capture-vivaldi.sh --bookmarks); never the plaintext.
+config/vivaldi/Bookmarks

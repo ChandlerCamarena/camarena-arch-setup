@@ -137,6 +137,8 @@ List edits land in the working tree; commit them (the next `update.sh` refuses a
 
 **Settings**: tune Vivaldi, then `tools/capture-vivaldi.sh` writes `config/vivaldi/Preferences` from an **allowlist** of settings sections (appearance, tabs, toolbars, panels, status bar, quick commands, themes, search engines and so on). Everything else in a live `Preferences` is browser state (sessions, sign-in, sync, recent paths), which doesn't belong in a public repo. The keys `vivaldi-rice.sh` manages are stripped too, and the capture refuses to write anything containing your home path or username. `05` seeds a profile only when none exists, so it never clobbers a live one. Extensions are force-installed by policy from `config/vivaldi/extensions.txt`.
 
+**Bookmarks** are committed only encrypted, as `config/vivaldi/Bookmarks.age`, because bookmark URLs reveal accounts, documents and job applications. They're encrypted with [age](https://github.com/FiloSottile/age) to the SSH public key(s) in `config/vivaldi/bookmarks.recipients` (by default `~/.ssh/github.pub`), so the existing GitHub key and its passphrase are all you need, with no extra key to manage. `tools/capture-vivaldi.sh --bookmarks` encrypts the live file; `tools/restore-vivaldi-bookmarks.sh` (Vivaldi closed) decrypts it over the live profile, keeping the old file as `Bookmarks.bak.<epoch>`. `05` runs the restore when it seeds a fresh profile. A machine with a different key needs its public key added to `bookmarks.recipients` and a re-capture before it can decrypt.
+
 **Rice**: Vivaldi follows the active rice in three layers, all driven by `config/hypr/scripts/vivaldi/vivaldi-rice.sh`:
 
 | Layer | What it covers | Source | How it applies |

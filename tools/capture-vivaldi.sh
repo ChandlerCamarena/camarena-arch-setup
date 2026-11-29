@@ -2,8 +2,11 @@
 # capture-vivaldi.sh - manual tool, NOT run by install.sh.
 # Run this by hand whenever you want the repo's tracked Vivaldi config
 # to reflect your current live browser tuning. Overwrites
-# config/vivaldi/Preferences in the repo working tree (and Bookmarks only
-# with --bookmarks: the repo is public and bookmark URLs can carry tokens).
+# config/vivaldi/Preferences in the repo working tree. With --bookmarks it
+# also writes config/vivaldi/Bookmarks.age: the repo is public, so bookmarks
+# are only ever committed age-encrypted to the SSH public key(s) in
+# config/vivaldi/bookmarks.recipients (tools/restore-vivaldi-bookmarks.sh
+# decrypts them). Plaintext Bookmarks is gitignored.
 # Review the diff and commit deliberately, don't blind-commit.
 #   Usage: tools/capture-vivaldi.sh [--bookmarks]
 
@@ -72,13 +75,25 @@ with open(dest, "w") as f:
 PY
 log "Wrote $DEST/Preferences"
 
+RECIPIENTS="$DEST/bookmarks.recipients"
 if [[ "${1:-}" != --bookmarks ]]; then
-    log "Bookmarks not captured (pass --bookmarks to copy them, whole, into a public repo)."
-elif [[ -f "$VIVALDI_PROFILE/Bookmarks" ]]; then
-    cp "$VIVALDI_PROFILE/Bookmarks" "$DEST/Bookmarks"
-    log "Wrote $DEST/Bookmarks"
-else
+    log "Bookmarks not captured (pass --bookmarks to encrypt them into $DEST/Bookmarks.age)."
+elif [[ ! -f "$VIVALDI_PROFILE/Bookmarks" ]]; then
     log "No Bookmarks file found, skipping."
+else
+    command -v age &>/dev/null || { err "age is not installed (it's in packages/base.txt)."; exit 1; }
+    if [[ ! -s "$RECIPIENTS" ]]; then
+        [[ -f "$HOME/.ssh/github.pub" ]] \
+            || { err "No $RECIPIENTS and no ~/.ssh/github.pub to create it from."; exit 1; }
+        # Key type and key only; the comment field is often an email address.
+        awk '{print $1, $2}' "$HOME/.ssh/github.pub" > "$RECIPIENTS"
+        log "Created $RECIPIENTS from ~/.ssh/github.pub (public key only)."
+    fi
+    # age output differs on every run (random file key), so a capture always
+    # shows a diff; commit it only when your bookmarks actually changed.
+    age -R "$RECIPIENTS" -o "$DEST/Bookmarks.age.tmp" "$VIVALDI_PROFILE/Bookmarks"
+    mv "$DEST/Bookmarks.age.tmp" "$DEST/Bookmarks.age"
+    log "Wrote $DEST/Bookmarks.age (encrypted to $(grep -cv '^\s*#' "$RECIPIENTS") key(s))."
 fi
 
 log "Capture complete. Review the diff in config/vivaldi/ before committing."
