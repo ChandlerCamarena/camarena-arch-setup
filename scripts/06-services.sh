@@ -47,6 +47,17 @@ if command_exists snapper; then
     snapshots_enable_timers
 fi
 
+# One ssh-agent per session (config/systemd/user/ssh-agent.service). gcr's
+# agent, pulled in by GTK/keyring deps, is socket-activated by default and
+# sets SSH_AUTH_SOCK after environment.d does, which would silently win.
+log "Enabling ssh-agent.service (user)..."
+systemctl --user daemon-reload
+systemctl --user enable ssh-agent.service
+if systemctl --user cat gcr-ssh-agent.socket &>/dev/null; then
+    log "Masking gcr-ssh-agent (it would override SSH_AUTH_SOCK)..."
+    systemctl --user mask gcr-ssh-agent.socket gcr-ssh-agent.service
+fi
+
 if command_exists openrgb; then
     log "Loading i2c modules for OpenRGB (DRAM/SMBus devices)..."
     sudo install -Dm644 "$SCRIPT_DIR/../config/modules-load/i2c-rgb.conf" /etc/modules-load.d/i2c-rgb.conf

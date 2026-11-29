@@ -5,10 +5,17 @@ Tick items off here (or delete them) in the same commit that does them.
 
 ## Next up (manual, outside the repo)
 
+- [ ] **Roll out the ssh-agent + dotfiles-map change** on each machine: `./update.sh`, then log out and back in (environment.d is only read at login). Check: `systemctl --user is-active ssh-agent`, `echo $SSH_AUTH_SOCK` ends in `ssh-agent.socket`, first `git pull` asks for the passphrase, the second doesn't.
+- [ ] Delete the old `Host github.com` block from `~/.ssh/config` on each machine; `~/.ssh/config.d/github.conf` replaces it. Keep anything private (homelab hosts) in `~/.ssh/config`, it never goes in the repo.
+- [ ] Delete `~/.config/vivaldi-flags.conf`: Arch's `vivaldi` wrapper only reads `vivaldi-stable.conf`, so it does nothing.
+- [ ] **Vivaldi:** configure it on prometheus, run `tools/capture-vivaldi.sh`, review the diff, commit. Capture is an allowlist now; add a key to it if a setting you changed doesn't show up.
+- [ ] `config/vivaldi/Bookmarks` is public: prune anything private before the next capture.
+- [ ] The old full `config/vivaldi/Preferences` (sessions, sign-in/sync state, save-file paths) is still in git history. Decide whether to scrub it (`git filter-repo --path config/vivaldi/Preferences --invert-paths`, then re-add the current file and force-push) or accept it.
+- [ ] Delete dead remote branches: `dev` (August, never merged), `repo-overhaul` and `bump-sources` (both merged).
+- [ ] Run `tools/drift-check.sh` on prometheus and triage every UNMANAGED entry: add it to `scripts/lib/dotfiles.sh` + `config/`, or to `tools/drift-ignore.txt`. Expected candidates: `xfce4` (Thunar's own settings live in `xfconf/xfce-perchannel-xml/thunar.xml`), `yazi` (`yazi.toml`/`keymap.toml` if hand-written), `mpv`, `wireplumber` (any Bluetooth fixes), `xdg-desktop-portal` (`portals.conf`), `autostart`, `job-pipeline`.
 - [ ] Enable **Settings → Actions → General → Workflow permissions → "Allow GitHub Actions to create and approve pull requests"**, then run **Actions → bump-sources → Run workflow** once by hand to confirm CI works on GitHub's runners (first run ever; expect a fix or two).
 - [ ] Laptop (`prometheus-laptop`, hostname already set): reset to `origin/main`, clear AUR/manual leftovers, `./update.sh`.
 - [ ] Laptop GPU check: `hyprctl systeminfo | grep -i gpu` (Hyprland should render on the Intel iGPU) and `nvidia-smi` (no processes while idle).
-- [ ] Vivaldi: re-capture the laptop's current profile with `tools/capture-vivaldi.sh`, review the diff, commit.
 
 ## Features
 
@@ -17,13 +24,16 @@ Tick items off here (or delete them) in the same commit that does them.
 - [ ] **Neovim plugins in the bump pipeline.** `config/nvim/lazy-lock.json` is pinned but never bumped; add a `Lazy update` + VM test step to `tools/bump-sources.sh`.
 - [ ] **Per-host Hyprland settings.** Let `hosts/` carry more than `skip=`: a per-host Lua overlay (monitors, env) loaded by `hyprland.lua`, starting with the laptop's 4K panel.
 - [ ] **NVIDIA runtime power management on the laptop** (dGPU fully off when idle), if battery life needs it after the GPU check.
-- [ ] **PPI-aware `monitors.lua`** — deferred until validated on a real two-display setup. Approach: read EDID from `/sys/class/drm/*/edid` directly, since `hl.get_monitors()` has no physical size fields and `io.popen("hyprctl ...")` from inside a config reload deadlocks against Hyprland's own IPC socket.
+- [ ] **Sign commits with the SSH key** (`gpg.format = ssh`, `user.signingkey`, `commit.gpgsign = true` in `config/git/config`, plus an `allowed_signers` file). Free now that the agent holds the key; gets the Verified badge on GitHub.
+- [ ] **Drift check inside `update.sh`**: run `tools/drift-check.sh` before the dotfiles stage and stop on LOCAL-EDIT/CONFLICT unless `--force`, instead of only reporting moved-aside files afterwards.
 - [ ] **Custom icon theme** matching the sharp/bevel aesthetic. Multi-session scope.
 
 ## Testing
 
 - [ ] **Session test in the VM.** The checks stop at "installed and configured": add SDDM autologin for `tester`, then assert Hyprland and Quickshell are running with no QML errors in the Quickshell log, and grab a screenshot (`grim`) as a run artifact.
 - [ ] **Rollback + backup test in the VM.** Attach a throwaway disk labelled `CAS-BACKUP`, run `snap-backup`, break something, `snap-rollback --baseline`, reboot, verify.
+- [ ] **Dotfile checks in the VM**: after install, `tools/drift-check.sh` reports zero MISSING/LOCAL-EDIT/LIVE-ONLY, `ssh-agent.service` is active, and `SSH_AUTH_SOCK` in the session points at it.
+- [ ] **Secret scan in the pre-commit hook** (`gitleaks`, official repos): this is a public repo that captures browser and shell config.
 - [ ] **Preflight checks in `00-preflight.sh`**: btrfs root on `@`, the expected subvolumes, no `subvolid=` in fstab, systemd-boot, NetworkManager — fail before stage 01 instead of halfway through.
 
 ## Polish

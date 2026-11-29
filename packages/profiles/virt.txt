@@ -28,14 +28,12 @@
 #                    it, blow it away, repeat)
 # libisoburn       - xorriso, builds the cloud-init seed disk that
 #                    tools/vm/vm.sh hands the Arch ISO
-# openssh          - ssh client vm.sh drives the test VM through
 # rsync            - copies the working tree into the test VM
 dnsmasq
 edk2-ovmf
 libguestfs
 libisoburn
 libvirt
-openssh
 qemu-full
 rsync
 spice-vdagent

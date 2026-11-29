@@ -9,27 +9,19 @@ log()   { echo "[verify-repo] $*"; }
 error() { echo "[verify-repo] ERROR: $*" >&2; fail=1; }
 warn()  { echo "[verify-repo] WARN:  $*" >&2; }
 
-DOTFILES_SCRIPT="$(ls scripts/*-dotfiles-copy.sh 2>/dev/null | head -1)"
-if [[ -z "$DOTFILES_SCRIPT" ]]; then
-    error "no scripts/*-dotfiles-copy.sh found"
-else
-    log "Checking every copy_plain source in $DOTFILES_SCRIPT actually exists..."
-    missing=0
-    while read -r p; do
-        if [[ ! -e "config/$p" ]]; then
-            error "missing config/$p (referenced by $DOTFILES_SCRIPT)"
-            missing=1
-        fi
-    done < <(grep -oP '(?<=copy_plain "\$CONFIG_SRC/)[^"$]+(?=")' "$DOTFILES_SCRIPT")
-    # Whole directories copied in a loop: CONFIG_DIRS=(a b c)
-    for d in $(grep -oP '(?<=^CONFIG_DIRS=\()[^)]+' "$DOTFILES_SCRIPT"); do
-        if [[ ! -d "config/$d" ]]; then
-            error "missing config/$d/ (CONFIG_DIRS in $DOTFILES_SCRIPT)"
-            missing=1
-        fi
-    done
-    [[ "$missing" -eq 0 ]] && log "  all copy_plain sources present."
-fi
+log "Checking every source in scripts/lib/dotfiles.sh actually exists..."
+missing=0
+# shellcheck source=dotfiles.sh
+CAS_ALL_DOTFILES=1 source scripts/lib/dotfiles.sh
+for entry in "${DOTFILE_DIRS[@]}" "${DRIFT_SCAN_DIRS[@]}"; do
+    src="$(dotfile_src "$entry")"
+    [[ -d "config/$src" ]] || { error "missing config/$src/ (scripts/lib/dotfiles.sh)"; missing=1; }
+done
+for entry in "${DOTFILE_FILES[@]}"; do
+    src="$(dotfile_src "$entry")"
+    [[ -f "config/$src" ]] || { error "missing config/$src (scripts/lib/dotfiles.sh)"; missing=1; }
+done
+[[ "$missing" -eq 0 ]] && log "  all dotfile sources present."
 
 log "Checking every listed package exists in the official repos (no AUR)..."
 if command -v pacman &>/dev/null; then

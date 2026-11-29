@@ -1,0 +1,14 @@
+# One ssh-agent per login session, at a fixed socket so every process can
+# find it: config/environment.d/ssh-agent.conf exports SSH_AUTH_SOCK to the
+# UWSM session, config/zsh/.zprofile to TTY logins. Arch's openssh ships
+# no user unit for this, hence our own. Enabled by 06-services.sh.
+[Unit]
+Description=SSH key agent
+
+[Service]
+Type=simple
+Environment=SSH_AUTH_SOCK=%t/ssh-agent.socket
+ExecStart=/usr/bin/ssh-agent -D -a $SSH_AUTH_SOCK
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,1205 @@
+{
+  "default_search_provider": {
+    "guid": "485bf7d3-0215-45af-87dc-538868000001",
+    "guid_image": "485bf7d3-0215-45af-87dc-538868000001",
+    "guid_private": "485bf7d3-0215-45af-87dc-538868000001",
+    "guid_search_field": "485bf7d3-0215-45af-87dc-538868000001",
+    "guid_search_field_private": "485bf7d3-0215-45af-87dc-538868000001",
+    "guid_speeddials": "485bf7d3-0215-45af-87dc-538868000001",
+    "guid_speeddials_private": "485bf7d3-0215-45af-87dc-538868000001",
+    "reset_occurred": false
+  },
+  "default_search_provider_data": {
+    "image_template_url_data": {
+      "alternate_urls": [
+        "https://www.google.com/#q={searchTerms}",
+        "https://www.google.com/search#q={searchTerms}",
+        "https://www.google.com/webhp#q={searchTerms}",
+        "https://www.google.com/s#q={searchTerms}",
+        "https://www.google.com/s?q={searchTerms}"
+      ],
+      "contextual_search_url": "{google:baseURL}_/contextualsearch?{google:contextualSearchVersion}{google:contextualSearchContextData}",
+      "created_from_play_api": false,
+      "date_created": "0",
+      "doodle_url": "",
+      "enforced_by_policy": false,
+      "favicon_url": "https://www.gstatic.com/images/branding/searchlogo/ico/favicon.ico",
+      "featured_by_policy": false,
+      "id": "10",
+      "image_search_branding_label": "",
+      "image_translate_source_language_param_key": "",
+      "image_translate_target_language_param_key": "",
+      "image_translate_url": "",
+      "image_url": "{google:baseSearchByImageURL}upload",
+      "image_url_post_params": "encoded_image={google:imageThumbnail},image_url={google:imageURL},sbisrc={google:imageSearchSource},original_width={google:imageOriginalWidth},original_height={google:imageOriginalHeight},processed_image_dimensions={google:processedImageDimensions}",
+      "input_encodings": [
+        ""
+      ],
+      "is_active": 0,
+      "keyword": "g",
+      "last_modified": "0",
+      "last_visited": "0",
+      "logo_url": "",
+      "new_tab_url": "",
+      "originating_url": "",
+      "policy_origin": 0,
+      "position": "Ih39TWhCdDlzUzZkNlRjdEZ6ekRjSHZUcVVnUFhrPQ==",
+      "preconnect_to_search_url": false,
+      "prefetch_likely_navigations": false,
+      "prepopulate_id": 1,
+      "safe_for_autoreplace": true,
+      "search_intent_params": [],
+      "search_url_post_params": "",
+      "short_name": "Google",
+      "starter_pack_id": 0,
+      "suggestions_url": "https://www.google.com/complete/search?client=chrome&q={searchTerms}",
+      "suggestions_url_post_params": "",
+      "synced_guid": "485bf7d3-0215-45af-87dc-538868000001",
+      "url": "{google:baseURL}search?q={searchTerms}&{google:originalQueryForSuggestion}{google:prefetchSource}{google:sourceId}{google:contextualSearchVersion}ie={inputEncoding}",
+      "usage_count": 0
+    },
+    "mirrored_template_url_data": {
+      "alternate_urls": [
+        "https://www.google.com/#q={searchTerms}",
+        "https://www.google.com/search#q={searchTerms}",
+        "https://www.google.com/webhp#q={searchTerms}",
+        "https://www.google.com/s#q={searchTerms}",
+        "https://www.google.com/s?q={searchTerms}"
+      ],
+      "contextual_search_url": "{google:baseURL}_/contextualsearch?{google:contextualSearchVersion}{google:contextualSearchContextData}",
+      "created_from_play_api": false,
+      "date_created": "0",
+      "doodle_url": "",
+      "enforced_by_policy": false,
+      "favicon_url": "https://www.gstatic.com/images/branding/searchlogo/ico/favicon.ico",
+      "featured_by_policy": false,
+      "id": "10",
+      "image_search_branding_label": "",
+      "image_translate_source_language_param_key": "",
+      "image_translate_target_language_param_key": "",
+      "image_translate_url": "",
+      "image_url": "{google:baseSearchByImageURL}upload",
+      "image_url_post_params": "encoded_image={google:imageThumbnail},image_url={google:imageURL},sbisrc={google:imageSearchSource},original_width={google:imageOriginalWidth},original_height={google:imageOriginalHeight},processed_image_dimensions={google:processedImageDimensions}",
+      "input_encodings": [
+        ""
+      ],
+      "is_active": 0,
+      "keyword": "g",
+      "last_modified": "0",
+      "last_visited": "0",
+      "logo_url": "",
+      "new_tab_url": "",
+      "originating_url": "",
+      "policy_origin": 0,
+      "position": "Ih39TWhCdDlzUzZkNlRjdEZ6ekRjSHZUcVVnUFhrPQ==",
+      "preconnect_to_search_url": false,
+      "prefetch_likely_navigations": false,
+      "prepopulate_id": 1,
+      "safe_for_autoreplace": true,
+      "search_intent_params": [],
+      "search_url_post_params": "",
+      "short_name": "Google",
+      "starter_pack_id": 0,
+      "suggestions_url": "https://www.google.com/complete/search?client=chrome&q={searchTerms}",
+      "suggestions_url_post_params": "",
+      "synced_guid": "485bf7d3-0215-45af-87dc-538868000001",
+      "url": "{google:baseURL}search?q={searchTerms}&{google:originalQueryForSuggestion}{google:prefetchSource}{google:sourceId}{google:contextualSearchVersion}ie={inputEncoding}",
+      "usage_count": 0
+    },
+    "private_search_field_template_url_data": {
+      "alternate_urls": [
+        "https://www.google.com/#q={searchTerms}",
+        "https://www.google.com/search#q={searchTerms}",
+        "https://www.google.com/webhp#q={searchTerms}",
+        "https://www.google.com/s#q={searchTerms}",
+        "https://www.google.com/s?q={searchTerms}"
+      ],
+      "contextual_search_url": "{google:baseURL}_/contextualsearch?{google:contextualSearchVersion}{google:contextualSearchContextData}",
+      "created_from_play_api": false,
+      "date_created": "0",
+      "doodle_url": "",
+      "enforced_by_policy": false,
+      "favicon_url": "https://www.gstatic.com/images/branding/searchlogo/ico/favicon.ico",
+      "featured_by_policy": false,
+      "id": "10",
+      "image_search_branding_label": "",
+      "image_translate_source_language_param_key": "",
+      "image_translate_target_language_param_key": "",
+      "image_translate_url": "",
+      "image_url": "{google:baseSearchByImageURL}upload",
+      "image_url_post_params": "encoded_image={google:imageThumbnail},image_url={google:imageURL},sbisrc={google:imageSearchSource},original_width={google:imageOriginalWidth},original_height={google:imageOriginalHeight},processed_image_dimensions={google:processedImageDimensions}",
+      "input_encodings": [
+        ""
+      ],
+      "is_active": 0,
+      "keyword": "g",
+      "last_modified": "0",
+      "last_visited": "0",
+      "logo_url": "",
+      "new_tab_url": "",
+      "originating_url": "",
+      "policy_origin": 0,
+      "position": "Ih39TWhCdDlzUzZkNlRjdEZ6ekRjSHZUcVVnUFhrPQ==",
+      "preconnect_to_search_url": false,
+      "prefetch_likely_navigations": false,
+      "prepopulate_id": 1,
+      "safe_for_autoreplace": true,
+      "search_intent_params": [],
+      "search_url_post_params": "",
+      "short_name": "Google",
+      "starter_pack_id": 0,
+      "suggestions_url": "https://www.google.com/complete/search?client=chrome&q={searchTerms}",
+      "suggestions_url_post_params": "",
+      "synced_guid": "485bf7d3-0215-45af-87dc-538868000001",
+      "url": "{google:baseURL}search?q={searchTerms}&{google:originalQueryForSuggestion}{google:prefetchSource}{google:sourceId}{google:contextualSearchVersion}ie={inputEncoding}",
+      "usage_count": 0
+    },
+    "private_template_url_data": {
+      "alternate_urls": [
+        "https://www.google.com/#q={searchTerms}",
+        "https://www.google.com/search#q={searchTerms}",
+        "https://www.google.com/webhp#q={searchTerms}",
+        "https://www.google.com/s#q={searchTerms}",
+        "https://www.google.com/s?q={searchTerms}"
+      ],
+      "contextual_search_url": "{google:baseURL}_/contextualsearch?{google:contextualSearchVersion}{google:contextualSearchContextData}",
+      "created_from_play_api": false,
+      "date_created": "0",
+      "doodle_url": "",
+      "enforced_by_policy": false,
+      "favicon_url": "https://www.gstatic.com/images/branding/searchlogo/ico/favicon.ico",
+      "featured_by_policy": false,
+      "id": "10",
+      "image_search_branding_label": "",
+      "image_translate_source_language_param_key": "",
+      "image_translate_target_language_param_key": "",
+      "image_translate_url": "",
+      "image_url": "{google:baseSearchByImageURL}upload",
+      "image_url_post_params": "encoded_image={google:imageThumbnail},image_url={google:imageURL},sbisrc={google:imageSearchSource},original_width={google:imageOriginalWidth},original_height={google:imageOriginalHeight},processed_image_dimensions={google:processedImageDimensions}",
+      "input_encodings": [
+        ""
+      ],
+      "is_active": 0,
+      "keyword": "g",
+      "last_modified": "0",
+      "last_visited": "0",
+      "logo_url": "",
+      "new_tab_url": "",
+      "originating_url": "",
+      "policy_origin": 0,
+      "position": "Ih39TWhCdDlzUzZkNlRjdEZ6ekRjSHZUcVVnUFhrPQ==",
+      "preconnect_to_search_url": false,
+      "prefetch_likely_navigations": false,
+      "prepopulate_id": 1,
+      "safe_for_autoreplace": true,
+      "search_intent_params": [],
+      "search_url_post_params": "",
+      "short_name": "Google",
+      "starter_pack_id": 0,
+      "suggestions_url": "https://www.google.com/complete/search?client=chrome&q={searchTerms}",
+      "suggestions_url_post_params": "",
+      "synced_guid": "485bf7d3-0215-45af-87dc-538868000001",
+      "url": "{google:baseURL}search?q={searchTerms}&{google:originalQueryForSuggestion}{google:prefetchSource}{google:sourceId}{google:contextualSearchVersion}ie={inputEncoding}",
+      "usage_count": 0
+    },
+    "search_field_emplate_url_data": {
+      "alternate_urls": [
+        "https://www.google.com/#q={searchTerms}",
+        "https://www.google.com/search#q={searchTerms}",
+        "https://www.google.com/webhp#q={searchTerms}",
+        "https://www.google.com/s#q={searchTerms}",
+        "https://www.google.com/s?q={searchTerms}"
+      ],
+      "contextual_search_url": "{google:baseURL}_/contextualsearch?{google:contextualSearchVersion}{google:contextualSearchContextData}",
+      "created_from_play_api": false,
+      "date_created": "0",
+      "doodle_url": "",
+      "enforced_by_policy": false,
+      "favicon_url": "https://www.gstatic.com/images/branding/searchlogo/ico/favicon.ico",
+      "featured_by_policy": false,
+      "id": "10",
+      "image_search_branding_label": "",
+      "image_translate_source_language_param_key": "",
+      "image_translate_target_language_param_key": "",
+      "image_translate_url": "",
+      "image_url": "{google:baseSearchByImageURL}upload",
+      "image_url_post_params": "encoded_image={google:imageThumbnail},image_url={google:imageURL},sbisrc={google:imageSearchSource},original_width={google:imageOriginalWidth},original_height={google:imageOriginalHeight},processed_image_dimensions={google:processedImageDimensions}",
+      "input_encodings": [
+        ""
+      ],
+      "is_active": 0,
+      "keyword": "g",
+      "last_modified": "0",
+      "last_visited": "0",
+      "logo_url": "",
+      "new_tab_url": "",
+      "originating_url": "",
+      "policy_origin": 0,
+      "position": "Ih39TWhCdDlzUzZkNlRjdEZ6ekRjSHZUcVVnUFhrPQ==",
+      "preconnect_to_search_url": false,
+      "prefetch_likely_navigations": false,
+      "prepopulate_id": 1,
+      "safe_for_autoreplace": true,
+      "search_intent_params": [],
+      "search_url_post_params": "",
+      "short_name": "Google",
+      "starter_pack_id": 0,
+      "suggestions_url": "https://www.google.com/complete/search?client=chrome&q={searchTerms}",
+      "suggestions_url_post_params": "",
+      "synced_guid": "485bf7d3-0215-45af-87dc-538868000001",
+      "url": "{google:baseURL}search?q={searchTerms}&{google:originalQueryForSuggestion}{google:prefetchSource}{google:sourceId}{google:contextualSearchVersion}ie={inputEncoding}",
+      "usage_count": 0
+    },
+    "speeddials_private_template_url_data": {
+      "alternate_urls": [
+        "https://www.google.com/#q={searchTerms}",
+        "https://www.google.com/search#q={searchTerms}",
+        "https://www.google.com/webhp#q={searchTerms}",
+        "https://www.google.com/s#q={searchTerms}",
+        "https://www.google.com/s?q={searchTerms}"
+      ],
+      "contextual_search_url": "{google:baseURL}_/contextualsearch?{google:contextualSearchVersion}{google:contextualSearchContextData}",
+      "created_from_play_api": false,
+      "date_created": "0",
+      "doodle_url": "",
+      "enforced_by_policy": false,
+      "favicon_url": "https://www.gstatic.com/images/branding/searchlogo/ico/favicon.ico",
+      "featured_by_policy": false,
+      "id": "10",
+      "image_search_branding_label": "",
+      "image_translate_source_language_param_key": "",
+      "image_translate_target_language_param_key": "",
+      "image_translate_url": "",
+      "image_url": "{google:baseSearchByImageURL}upload",
+      "image_url_post_params": "encoded_image={google:imageThumbnail},image_url={google:imageURL},sbisrc={google:imageSearchSource},original_width={google:imageOriginalWidth},original_height={google:imageOriginalHeight},processed_image_dimensions={google:processedImageDimensions}",
+      "input_encodings": [
+        ""
+      ],
+      "is_active": 0,
+      "keyword": "g",
+      "last_modified": "0",
+      "last_visited": "0",
+      "logo_url": "",
+      "new_tab_url": "",
+      "originating_url": "",
+      "policy_origin": 0,
+      "position": "Ih39TWhCdDlzUzZkNlRjdEZ6ekRjSHZUcVVnUFhrPQ==",
+      "preconnect_to_search_url": false,
+      "prefetch_likely_navigations": false,
+      "prepopulate_id": 1,
+      "safe_for_autoreplace": true,
+      "search_intent_params": [],
+      "search_url_post_params": "",
+      "short_name": "Google",
+      "starter_pack_id": 0,
+      "suggestions_url": "https://www.google.com/complete/search?client=chrome&q={searchTerms}",
+      "suggestions_url_post_params": "",
+      "synced_guid": "485bf7d3-0215-45af-87dc-538868000001",
+      "url": "{google:baseURL}search?q={searchTerms}&{google:originalQueryForSuggestion}{google:prefetchSource}{google:sourceId}{google:contextualSearchVersion}ie={inputEncoding}",
+      "usage_count": 0
+    },
+    "speeddials_template_url_data": {
+      "alternate_urls": [
+        "https://www.google.com/#q={searchTerms}",
+        "https://www.google.com/search#q={searchTerms}",
+        "https://www.google.com/webhp#q={searchTerms}",
+        "https://www.google.com/s#q={searchTerms}",
+        "https://www.google.com/s?q={searchTerms}"
+      ],
+      "contextual_search_url": "{google:baseURL}_/contextualsearch?{google:contextualSearchVersion}{google:contextualSearchContextData}",
+      "created_from_play_api": false,
+      "date_created": "0",
+      "doodle_url": "",
+      "enforced_by_policy": false,
+      "favicon_url": "https://www.gstatic.com/images/branding/searchlogo/ico/favicon.ico",
+      "featured_by_policy": false,
+      "id": "10",
+      "image_search_branding_label": "",
+      "image_translate_source_language_param_key": "",
+      "image_translate_target_language_param_key": "",
+      "image_translate_url": "",
+      "image_url": "{google:baseSearchByImageURL}upload",
+      "image_url_post_params": "encoded_image={google:imageThumbnail},image_url={google:imageURL},sbisrc={google:imageSearchSource},original_width={google:imageOriginalWidth},original_height={google:imageOriginalHeight},processed_image_dimensions={google:processedImageDimensions}",
+      "input_encodings": [
+        ""
+      ],
+      "is_active": 0,
+      "keyword": "g",
+      "last_modified": "0",
+      "last_visited": "0",
+      "logo_url": "",
+      "new_tab_url": "",
+      "originating_url": "",
+      "policy_origin": 0,
+      "position": "Ih39TWhCdDlzUzZkNlRjdEZ6ekRjSHZUcVVnUFhrPQ==",
+      "preconnect_to_search_url": false,
+      "prefetch_likely_navigations": false,
+      "prepopulate_id": 1,
+      "safe_for_autoreplace": true,
+      "search_intent_params": [],
+      "search_url_post_params": "",
+      "short_name": "Google",
+      "starter_pack_id": 0,
+      "suggestions_url": "https://www.google.com/complete/search?client=chrome&q={searchTerms}",
+      "suggestions_url_post_params": "",
+      "synced_guid": "485bf7d3-0215-45af-87dc-538868000001",
+      "url": "{google:baseURL}search?q={searchTerms}&{google:originalQueryForSuggestion}{google:prefetchSource}{google:sourceId}{google:contextualSearchVersion}ie={inputEncoding}",
+      "usage_count": 0
+    },
+    "template_url_data": {
+      "alternate_urls": [
+        "https://www.google.com/#q={searchTerms}",
+        "https://www.google.com/search#q={searchTerms}",
+        "https://www.google.com/webhp#q={searchTerms}",
+        "https://www.google.com/s#q={searchTerms}",
+        "https://www.google.com/s?q={searchTerms}"
+      ],
+      "contextual_search_url": "{google:baseURL}_/contextualsearch?{google:contextualSearchVersion}{google:contextualSearchContextData}",
+      "created_from_play_api": false,
+      "date_created": "0",
+      "doodle_url": "",
+      "enforced_by_policy": false,
+      "favicon_url": "https://www.gstatic.com/images/branding/searchlogo/ico/favicon.ico",
+      "featured_by_policy": false,
+      "id": "10",
+      "image_search_branding_label": "",
+      "image_translate_source_language_param_key": "",
+      "image_translate_target_language_param_key": "",
+      "image_translate_url": "",
+      "image_url": "{google:baseSearchByImageURL}upload",
+      "image_url_post_params": "encoded_image={google:imageThumbnail},image_url={google:imageURL},sbisrc={google:imageSearchSource},original_width={google:imageOriginalWidth},original_height={google:imageOriginalHeight},processed_image_dimensions={google:processedImageDimensions}",
+      "input_encodings": [
+        ""
+      ],
+      "is_active": 0,
+      "keyword": "g",
+      "last_modified": "0",
+      "last_visited": "0",
+      "logo_url": "",
+      "new_tab_url": "",
+      "originating_url": "",
+      "policy_origin": 0,
+      "position": "Ih39TWhCdDlzUzZkNlRjdEZ6ekRjSHZUcVVnUFhrPQ==",
+      "preconnect_to_search_url": false,
+      "prefetch_likely_navigations": false,
+      "prepopulate_id": 1,
+      "safe_for_autoreplace": true,
+      "search_intent_params": [],
+      "search_url_post_params": "",
+      "short_name": "Google",
+      "starter_pack_id": 0,
+      "suggestions_url": "https://www.google.com/complete/search?client=chrome&q={searchTerms}",
+      "suggestions_url_post_params": "",
+      "synced_guid": "485bf7d3-0215-45af-87dc-538868000001",
+      "url": "{google:baseURL}search?q={searchTerms}&{google:originalQueryForSuggestion}{google:prefetchSource}{google:sourceId}{google:contextualSearchVersion}ie={inputEncoding}",
+      "usage_count": 0
+    }
+  },
+  "intl": {
+    "selected_languages": "en-US,en"
+  },
+  "spellcheck": {
+    "dictionaries": [
+      "en-US"
+    ],
+    "dictionary": ""
+  },
+  "vivaldi": {
+    "address_bar": {
+      "show_search_suggestions_warning": 2080
+    },
+    "appearance": {
+      "tree_columns": {
+        "entries": {}
+      }
+    },
+    "auto_hide": {
+      "enabled": false
+    },
+    "bookmarks": {
+      "language": "en-US",
+      "manager": {
+        "sorting": {
+          "sortField": "manually",
+          "sortOrder": 1
+        }
+      },
+      "panel": {
+        "sorting": {
+          "sortField": "manually",
+          "sortOrder": 1
+        }
+      },
+      "version": "38"
+    },
+    "chained_commands": {
+      "command_list": [
+        {
+          "category": "CATEGORY_COMMAND_CHAIN",
+          "chain": [
+            {
+              "defaultValue": "https://vivaldi.com",
+              "key": "f57b8092-9426-4bc8-8e39-fcf3e315b065",
+              "label": "COMMAND_OPEN_LINK_DEFAULT",
+              "name": "Open Link in New Tab",
+              "param": "https://vivaldi.com"
+            },
+            {
+              "key": "275ca3f7-ecfb-4445-bf87-686cd473536e"
+            }
+          ],
+          "key": "ckqjhvf430003c5429ni7i7bz",
+          "label": "Close Other and Open Defined Tab",
+          "name": "COMMAND_ckqjhvf430003c5429ni7i7bz"
+        },
+        {
+          "category": "CATEGORY_COMMAND_CHAIN",
+          "chain": [
+            {
+              "key": "7420368f-565e-409f-8eec-5b5c578429af"
+            },
+            {
+              "key": "8dd47fc9-4c1f-4487-a475-f55bfa61aaf2"
+            }
+          ],
+          "key": "ckqkoqycf0003wv4210uduu8n",
+          "label": "Toggle Fullscreen and Reader View",
+          "name": "COMMAND_ckqkoqycf0003wv4210uduu8n"
+        },
+        {
+          "category": "CATEGORY_COMMAND_CHAIN",
+          "chain": [
+            {
+              "defaultValue": "https://vivaldi.com",
+              "key": "0b01337b-4c13-4197-90c8-179c5c91cfff",
+              "label": "COMMAND_OPEN_LINK_CURRENT",
+              "param": "https://vivaldi.com"
+            },
+            {
+              "defaultValue": "https://vivaldi.net",
+              "key": "f57b8092-9426-4bc8-8e39-fcf3e315b065",
+              "label": "COMMAND_OPEN_LINK_DEFAULT",
+              "param": "https://vivaldi.net"
+            },
+            {
+              "defaultValue": "https://help.vivaldi.com",
+              "key": "f57b8092-9426-4bc8-8e39-fcf3e315b065",
+              "label": "COMMAND_OPEN_LINK_DEFAULT",
+              "param": "https://help.vivaldi.com"
+            },
+            {
+              "defaultValue": 1000,
+              "key": "2eb81004-6703-46db-9933-6afcfde924e4",
+              "param": 150
+            },
+            {
+              "key": "e245bce5-20a7-481f-910e-23bf1de86748"
+            },
+            {
+              "key": "e245bce5-20a7-481f-910e-23bf1de86748"
+            },
+            {
+              "defaultValue": 1000,
+              "key": "2eb81004-6703-46db-9933-6afcfde924e4",
+              "param": 125
+            },
+            {
+              "key": "cdd99010-5477-4508-aa28-d671de35dcb2"
+            },
+            {
+              "key": "854f8a44-50bd-41bc-8277-acd51e719d1b"
+            }
+          ],
+          "key": "ckqjdk4o7000001l58zh17egm",
+          "label": "Open Links and Tile",
+          "name": "COMMAND_ckqjdk4o7000001l58zh17egm"
+        }
+      ],
+      "version": 1
+    },
+    "context_dialogs": {
+      "seen": {
+        "EnableCalendarContextDialog": false,
+        "EnableMailContextDialog": false,
+        "EnableSyncContextDialog": true
+      }
+    },
+    "downloads": {
+      "start_automatically": false
+    },
+    "layouts": {
+      "saved": [
+        {
+          "addressBar": "top",
+          "autoHide": false,
+          "autoHidePosition": [
+            "tabBar",
+            "panel",
+            "addressBar",
+            "statusBar",
+            "bookmarksBar"
+          ],
+          "density": true,
+          "icon": "",
+          "id": "5588aca7-ff54-426f-8c08-860463f04250",
+          "panel": "left",
+          "startPageNavigation": "speed_dial_only",
+          "statusBar": "on",
+          "tabBar": "top",
+          "tabStacks": "substrip",
+          "timestamp": 1781548743465.0,
+          "title": "Autosaved",
+          "toolbars": {
+            "navigation": [
+              "PanelToggle",
+              "PanelWidthSpacer",
+              "Back",
+              "Forward",
+              "Reload",
+              "AddressField",
+              "Spacer",
+              "Extensions",
+              "VPNButton",
+              "UpdateButton",
+              "AccountButton"
+            ]
+          }
+        },
+        {
+          "addressBar": "top",
+          "autoHide": false,
+          "autoHidePosition": [
+            "addressBar",
+            "panel",
+            "tabBar",
+            "statusBar",
+            "bookmarksBar"
+          ],
+          "density": true,
+          "icon": "",
+          "id": "dc4993b9-32e0-4123-98e6-2e48229d42f8",
+          "panel": "left",
+          "startPageNavigation": "off",
+          "statusBar": "on",
+          "tabBar": "top",
+          "tabStacks": "substrip",
+          "timestamp": 1788307828159.0,
+          "title": "Saved",
+          "toolbars": {
+            "navigation": [
+              "PanelToggle",
+              "PanelWidthSpacer",
+              "Back",
+              "Forward",
+              "Reload",
+              "AddressField",
+              "Spacer",
+              "Extensions",
+              "VPNButton",
+              "UpdateButton",
+              "AccountButton"
+            ]
+          }
+        }
+      ],
+      "selected": "5588aca7-ff54-426f-8c08-860463f04250"
+    },
+    "panels": {
+      "elements": [
+        {
+          "id": "PanelBookmarks",
+          "resizable": false,
+          "width": 400
+        },
+        {
+          "id": "PanelReadingList",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "id": "PanelDownloads",
+          "resizable": false,
+          "width": 400
+        },
+        {
+          "id": "PanelHistory",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "id": "PanelNotes",
+          "resizable": false,
+          "width": 400
+        },
+        {
+          "id": "PanelWindow",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "id": "PanelTranslate",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "id": "PanelMail",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "id": "PanelCalendar",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "id": "PanelTasks",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "id": "PanelFeeds",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "id": "PanelContacts",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "id": "PanelSession",
+          "resizable": false,
+          "width": -1
+        }
+      ],
+      "position": 0,
+      "web": {
+        "removed_elements": []
+      },
+      "window_defaults": {
+        "barVisible": false,
+        "contentVisible": false,
+        "selectedPanel": "PanelDownloads",
+        "width": 400
+      }
+    },
+    "privacy": {
+      "adverse_ad_block": {
+        "last_update": "2026-06-21T23:43:38.898Z"
+      }
+    },
+    "quick_commands": {
+      "first_run_tip_dismissed": true
+    },
+    "settings": {
+      "size": {
+        "height": 1430,
+        "left": 0,
+        "top": 0,
+        "width": 1270
+      }
+    },
+    "startpage": {
+      "navigation": 2,
+      "navigation_shorcuts": false,
+      "speed_dial": {
+        "add_button_visible": false,
+        "delete_visible": false,
+        "group_settings": {
+          "6": {
+            "search": false
+          }
+        }
+      }
+    },
+    "startup": {
+      "active_days": [
+        1787082576972.0,
+        1787096655167.0,
+        1787179849867.0,
+        1787269004580.0,
+        1787631995768.0
+      ],
+      "check_is_default": false,
+      "crash_detection_last_seen_version": "8.0.4033.50",
+      "first_seen_version": "7.8.3925.66",
+      "has_seen_feature": 1,
+      "has_seen_welcome_page": true,
+      "keystore_canary": "djEw2bu+qnWhkoCoAOYBPQuzEmhdntyjjQhUkbGezrio3gE=",
+      "last_seen_search_engine_prompt_time": 1779059156.284354,
+      "last_seen_search_engine_prompt_version": 6,
+      "last_seen_version": "8.0.4033.50",
+      "was_encryption_used": false
+    },
+    "system": {
+      "search_engine": {
+        "default": {
+          "index": 5,
+          "last_change": 10000175
+        }
+      },
+      "show_exit_confirmation_dialog": false
+    },
+    "tabs": {
+      "bar": {
+        "position": 0
+      }
+    },
+    "theme": {
+      "schedule": {
+        "o_s": {
+          "dark": "Vivaldi2",
+          "light": "Vivaldi9"
+        }
+      }
+    },
+    "themes": {
+      "system": [
+        {
+          "accentFromPage": true,
+          "accentOnWindow": false,
+          "accentSaturationLimit": 0.85,
+          "alpha": 0.4,
+          "backgroundImage": "/resources/bg_gradient_09.webp",
+          "backgroundPosition": "stretch",
+          "backgroundSource": "",
+          "blur": 6,
+          "colorAccentBg": "#ef3939",
+          "colorBg": "#f5f5f5",
+          "colorFg": "#383838",
+          "colorHighlightBg": "#5D7AEE",
+          "colorPosition": "unified",
+          "colorWindowBg": "",
+          "contrast": 0,
+          "engineVersion": 1,
+          "id": "Vivaldi1",
+          "name": "Vivaldi",
+          "preferSystemAccent": false,
+          "radius": 8,
+          "transparencyTabBar": false,
+          "transparencyTabs": false,
+          "url": "",
+          "version": 1
+        },
+        {
+          "accentFromPage": true,
+          "accentOnWindow": false,
+          "accentSaturationLimit": 0.75,
+          "alpha": 0.4,
+          "backgroundImage": "chrome://vivaldi-data/local-image/O22YQPLM3NB644CCVBPNBYYPG3TL7WAC.png",
+          "backgroundPosition": "stretch",
+          "backgroundSource": "",
+          "blur": 6,
+          "colorAccentBg": "#cfcfcf",
+          "colorBg": "#363536",
+          "colorFg": "#d3d9e3",
+          "colorHighlightBg": "#7aa0ff",
+          "colorPosition": "unified",
+          "colorWindowBg": "#2e2f37",
+          "contrast": 0,
+          "engineVersion": 1,
+          "id": "Vivaldi2",
+          "name": "Dark",
+          "preferSystemAccent": false,
+          "radius": 8,
+          "transparencyTabBar": false,
+          "transparencyTabs": false,
+          "url": "",
+          "version": 1
+        },
+        {
+          "accentFromPage": false,
+          "accentOnWindow": false,
+          "accentSaturationLimit": 1,
+          "alpha": 0.3,
+          "backgroundImage": "/resources/bg_zen-8.jpg",
+          "backgroundPosition": "stretch",
+          "backgroundSource": "",
+          "blur": 10,
+          "colorAccentBg": "#728a92",
+          "colorBg": "#f7f7f7",
+          "colorFg": "#2f2d2d",
+          "colorHighlightBg": "#657bec",
+          "colorPosition": "unified",
+          "colorWindowBg": "#f7f7f7",
+          "contrast": 0,
+          "engineVersion": 1,
+          "id": "VivaldiZen",
+          "name": "Zen",
+          "preferSystemAccent": false,
+          "radius": 14,
+          "transparencyTabBar": false,
+          "transparencyTabs": false,
+          "url": "",
+          "version": 1
+        },
+        {
+          "accentFromPage": false,
+          "accentOnWindow": false,
+          "accentSaturationLimit": 1,
+          "alpha": 0,
+          "backgroundImage": "/resources/bg_soria-8.jpg",
+          "backgroundPosition": "stretch",
+          "backgroundSource": "",
+          "blur": 10,
+          "colorAccentBg": "#d6dae1",
+          "colorBg": "#f7f7f7",
+          "colorFg": "#2f2d2d",
+          "colorHighlightBg": "#c75a00",
+          "colorPosition": "unified",
+          "colorWindowBg": "#f7f7f7",
+          "contrast": 0,
+          "engineVersion": 1,
+          "id": "VivaldiSoria",
+          "name": "Soria Moria",
+          "preferSystemAccent": false,
+          "radius": 8,
+          "transparencyTabBar": false,
+          "transparencyTabs": false,
+          "url": "",
+          "version": 1
+        },
+        {
+          "accentFromPage": false,
+          "accentOnWindow": false,
+          "accentSaturationLimit": 1,
+          "alpha": 0.2,
+          "backgroundImage": "/resources/bg_forest-8.jpg",
+          "backgroundPosition": "stretch",
+          "backgroundSource": "",
+          "blur": 10,
+          "colorAccentBg": "#5d68fd",
+          "colorBg": "#162e64",
+          "colorFg": "#dbe9ff",
+          "colorHighlightBg": "#f1a8ff",
+          "colorPosition": "unified",
+          "colorWindowBg": "#2e2f37",
+          "contrast": 0,
+          "dimBlurred": false,
+          "engineVersion": 1,
+          "id": "VivaldiForest",
+          "name": "Sunset Forest",
+          "preferSystemAccent": false,
+          "radius": 8,
+          "simpleScrollbar": false,
+          "transparencyTabBar": true,
+          "transparencyTabs": false,
+          "url": "",
+          "version": 1
+        },
+        {
+          "accentFromPage": false,
+          "accentOnWindow": false,
+          "accentSaturationLimit": 1,
+          "alpha": 0.52,
+          "backgroundImage": "/resources/bg_kawaii-8.jpg",
+          "backgroundPosition": "stretch",
+          "backgroundSource": "",
+          "blur": 2,
+          "colorAccentBg": "#6b568a",
+          "colorBg": "#f7f1ed",
+          "colorFg": "#2c354e",
+          "colorHighlightBg": "#d52a8e",
+          "colorPosition": "unified",
+          "colorWindowBg": "#2e2f37",
+          "contrast": 0,
+          "dimBlurred": false,
+          "engineVersion": 1,
+          "id": "VivaldiKawaii",
+          "name": "Kawaii Clouds",
+          "preferSystemAccent": false,
+          "radius": 14,
+          "simpleScrollbar": true,
+          "transparencyTabBar": true,
+          "transparencyTabs": true,
+          "url": "",
+          "version": 1
+        },
+        {
+          "accentFromPage": true,
+          "accentOnWindow": true,
+          "accentSaturationLimit": 1,
+          "alpha": 0.85,
+          "backgroundImage": "/resources/bg-paint.webp",
+          "backgroundPosition": "stretch",
+          "blur": 8,
+          "colorAccentBg": "#ff7452",
+          "colorBg": "#f7f7f7",
+          "colorFg": "#585555",
+          "colorHighlightBg": "#1ab5d1",
+          "colorWindowBg": "#f7f7f7",
+          "contrast": 0,
+          "defaultBackground": "/resources/bg-paint.webp",
+          "engineVersion": 1,
+          "id": "Vivaldi10",
+          "name": "Paint",
+          "preferSystemAccent": false,
+          "radius": 6,
+          "transparencyTabBar": false,
+          "transparencyTabs": false,
+          "url": "",
+          "version": 1
+        },
+        {
+          "accentFromPage": true,
+          "accentOnWindow": true,
+          "accentSaturationLimit": 1,
+          "alpha": 0.85,
+          "backgroundImage": "/resources/bg-soft-pink.webp",
+          "backgroundPosition": "stretch",
+          "blur": 8,
+          "colorAccentBg": "#9e769a",
+          "colorBg": "#f7f7f7",
+          "colorFg": "#5d4b5a",
+          "colorHighlightBg": "#9e769a",
+          "colorWindowBg": "#f7f7f7",
+          "contrast": 0,
+          "defaultBackground": "/resources/bg-soft-pink.webp",
+          "engineVersion": 1,
+          "id": "Vivaldi4",
+          "name": "Soft Pink",
+          "preferSystemAccent": false,
+          "radius": 14,
+          "transparencyTabBar": false,
+          "transparencyTabs": false,
+          "url": "",
+          "version": 1
+        },
+        {
+          "accentFromPage": true,
+          "accentOnWindow": true,
+          "accentSaturationLimit": 1,
+          "alpha": 0.8,
+          "backgroundImage": "/resources/bg_alt_4.webp",
+          "backgroundPosition": "stretch",
+          "blur": 10,
+          "colorAccentBg": "#29b2a4",
+          "colorBg": "#f1efea",
+          "colorFg": "#192419",
+          "colorHighlightBg": "#e9780e",
+          "colorPosition": "unified",
+          "colorWindowBg": "#f1efea",
+          "contrast": 1,
+          "defaultBackground": "/resources/bg_alt_4.webp",
+          "engineVersion": 1,
+          "id": "Vivaldi7",
+          "name": "Beach",
+          "preferSystemAccent": false,
+          "radius": 5,
+          "transparencyTabBar": false,
+          "transparencyTabs": false,
+          "url": "",
+          "version": 1
+        },
+        {
+          "accentFromPage": false,
+          "accentOnWindow": true,
+          "accentSaturationLimit": 1,
+          "alpha": 1,
+          "backgroundImage": "",
+          "backgroundPosition": "stretch",
+          "blur": 0,
+          "buttons": {
+            "Back": "/resources/theme/vivaldi/Back.svg",
+            "BreakMode": "/resources/theme/vivaldi/BreakMode.svg",
+            "CalendarStatus": "/resources/theme/vivaldi/CalendarStatus.svg",
+            "CaptureImages": "/resources/theme/vivaldi/CaptureImages.svg",
+            "Clock": "/resources/theme/vivaldi/Clock.svg",
+            "DownloadButton": "/resources/theme/vivaldi/DownloadButton.svg",
+            "Extensions": "/resources/theme/vivaldi/Extensions.svg",
+            "FastForward": "/resources/theme/vivaldi/FastForward.svg",
+            "Forward": "/resources/theme/vivaldi/Forward.svg",
+            "Home": "/resources/theme/vivaldi/Home.svg",
+            "ImagesToggle": "/resources/theme/vivaldi/ImagesToggle.svg",
+            "MailBack": "/resources/theme/vivaldi/MailBack.svg",
+            "MailCompose": "/resources/theme/vivaldi/MailCompose.svg",
+            "MailComposeFormat": "/resources/theme/vivaldi/MailRenderingMethod.svg",
+            "MailComposeFormatText": "/resources/theme/vivaldi/MailRenderingMethodText.svg",
+            "MailComposerDock": "/resources/theme/vivaldi/MailComposerDock.svg",
+            "MailComposerUndock": "/resources/theme/vivaldi/MailComposerUndock.svg",
+            "MailForward": "/resources/theme/vivaldi/MailForward.svg",
+            "MailMsgArchive": "/resources/theme/vivaldi/MailMsgArchive.svg",
+            "MailMsgArchiveRestore": "/resources/theme/vivaldi/MailMsgArchiveRestore.svg",
+            "MailMsgAttach": "/resources/theme/vivaldi/MailMsgAttach.svg",
+            "MailMsgDiscard": "/resources/theme/vivaldi/MailMsgDiscard.svg",
+            "MailMsgEdit": "/resources/theme/vivaldi/MailMsgEdit.svg",
+            "MailMsgFlag": "/resources/theme/vivaldi/MailMsgFlag.svg",
+            "MailMsgForward": "/resources/theme/vivaldi/MailMsgForward.svg",
+            "MailMsgLabel": "/resources/theme/vivaldi/MailMsgLabel.svg",
+            "MailMsgMove": "/resources/theme/vivaldi/MailMsgMove.svg",
+            "MailMsgReply": "/resources/theme/vivaldi/MailMsgReply.svg",
+            "MailMsgReplyToAll": "/resources/theme/vivaldi/MailMsgReplyToAll.svg",
+            "MailMsgSend": "/resources/theme/vivaldi/MailMsgSend.svg",
+            "MailMsgShowHeaders": "/resources/theme/vivaldi/MailMsgShowHeaders.svg",
+            "MailMsgSpam": "/resources/theme/vivaldi/MailMsgSpam.svg",
+            "MailMsgSpamRestore": "/resources/theme/vivaldi/MailMsgSpamRestore.svg",
+            "MailMsgStatusRead": "/resources/theme/vivaldi/MailMsgStatusRead.svg",
+            "MailMsgStatusUnread": "/resources/theme/vivaldi/MailMsgStatusUnread.svg",
+            "MailMsgTrash": "/resources/theme/vivaldi/MailMsgTrash.svg",
+            "MailMsgTrashRestore": "/resources/theme/vivaldi/MailMsgTrashRestore.svg",
+            "MailReload": "/resources/theme/vivaldi/MailReload.svg",
+            "MailRenderingMethod": "/resources/theme/vivaldi/MailRenderingMethod.svg",
+            "MailRenderingMethodText": "/resources/theme/vivaldi/MailRenderingMethodText.svg",
+            "MailStatus": "/resources/theme/vivaldi/MailStatus.svg",
+            "MailViewLayout": "/resources/theme/vivaldi/MailViewLayout.svg",
+            "MailViewThreading": "/resources/theme/vivaldi/MailViewThreading.svg",
+            "PageActions": "/resources/theme/vivaldi/PageActions.svg",
+            "PanelBookmarks": "/resources/theme/vivaldi/PanelBookmarks.svg",
+            "PanelCalendar": "/resources/theme/vivaldi/PanelCalendar.svg",
+            "PanelContacts": "/resources/theme/vivaldi/PanelContacts.svg",
+            "PanelDownloads": "/resources/theme/vivaldi/PanelDownloads.svg",
+            "PanelFeeds": "/resources/theme/vivaldi/PanelFeeds.svg",
+            "PanelHistory": "/resources/theme/vivaldi/PanelHistory.svg",
+            "PanelMail": "/resources/theme/vivaldi/PanelMail.svg",
+            "PanelNotes": "/resources/theme/vivaldi/PanelNotes.svg",
+            "PanelReadingList": "/resources/theme/vivaldi/PanelReadingList.svg",
+            "PanelSession": "/resources/theme/vivaldi/PanelSession.svg",
+            "PanelTasks": "/resources/theme/vivaldi/PanelTasks.svg",
+            "PanelToggle": "/resources/theme/vivaldi/PanelToggle.svg",
+            "PanelTranslate": "/resources/theme/vivaldi/PanelTranslate.svg",
+            "PanelWeb": "/resources/theme/vivaldi/PanelWeb.svg",
+            "PanelWindow": "/resources/theme/vivaldi/PanelWindow.svg",
+            "Proxy": "/resources/theme/vivaldi/Proxy.svg",
+            "ReadingList": "/resources/theme/vivaldi/ReadingList.svg",
+            "Reload": "/resources/theme/vivaldi/Reload.svg",
+            "Rewind": "/resources/theme/vivaldi/Rewind.svg",
+            "SearchField": "/resources/theme/vivaldi/SearchField.svg",
+            "Settings": "/resources/theme/vivaldi/Settings.svg",
+            "Stop": "/resources/theme/vivaldi/Stop.svg",
+            "SyncStatus": "/resources/theme/vivaldi/SyncStatus.svg",
+            "SyncedTabs": "/resources/theme/vivaldi/SyncStatus.svg",
+            "TabsTrash": "/resources/theme/vivaldi/MailMsgTrash.svg",
+            "TilingToggle": "/resources/theme/vivaldi/TilingToggle.svg",
+            "ToggleAutoHide": "/resources/theme/vivaldi/ToggleAutoHide.svg",
+            "UpdateButton": "/resources/theme/vivaldi/UpdateButton.svg",
+            "WorkspaceButton": "/resources/theme/vivaldi/WorkspaceButton.svg"
+          },
+          "colorAccentBg": "#cccccc",
+          "colorBg": "#f6f6f6",
+          "colorFg": "#333333",
+          "colorHighlightBg": "#4c70f0",
+          "colorWindowBg": "#edeef2",
+          "contrast": 1,
+          "defaultBackground": "#edeef2",
+          "engineVersion": 1,
+          "id": "Vivaldi5",
+          "name": "Subtle",
+          "preferSystemAccent": true,
+          "radius": 7,
+          "transparencyTabBar": false,
+          "transparencyTabs": false,
+          "url": "",
+          "version": 1
+        },
+        {
+          "accentFromPage": false,
+          "accentOnWindow": false,
+          "accentSaturationLimit": 1,
+          "alpha": 1,
+          "backgroundImage": "chrome://vivaldi-data/local-image/O22YQPLM3NB644CCVBPNBYYPG3TL7WAC.png",
+          "backgroundPosition": "stretch",
+          "backgroundSource": "",
+          "blur": 0,
+          "colorAccentBg": "#404076",
+          "colorBg": "#23234f",
+          "colorFg": "#c0c0f1",
+          "colorHighlightBg": "#5f79fd",
+          "colorPosition": "unified",
+          "colorWindowBg": "#1b1a42",
+          "contrast": 2,
+          "defaultBackground": "#1b1a42",
+          "engineVersion": 1,
+          "id": "Vivaldi9",
+          "name": "Private",
+          "preferSystemAccent": false,
+          "radius": 4,
+          "transparencyTabBar": false,
+          "transparencyTabs": false,
+          "url": "",
+          "version": 1
+        }
+      ],
+      "user": [
+        {
+          "accentFromPage": false,
+          "accentOnWindow": true,
+          "accentSaturationLimit": 1,
+          "alpha": 1,
+          "backgroundImage": "",
+          "backgroundPosition": "stretch",
+          "blur": 0,
+          "colorAccentBg": "#4b4c53",
+          "colorBg": "#2e2f37",
+          "colorFg": "#d3d9e3",
+          "colorHighlightBg": "#6590fd",
+          "colorWindowBg": "#1D1E21",
+          "contrast": 0,
+          "defaultBackground": "#2e2f37",
+          "dimBlurred": false,
+          "engineVersion": 1,
+          "id": "Dark-user-copy",
+          "name": "Dark (modified)",
+          "preferSystemAccent": false,
+          "radius": 14,
+          "simpleScrollbar": true,
+          "transparencyTabBar": false,
+          "transparencyTabs": false,
+          "url": "",
+          "version": 1
+        }
+      ]
+    },
+    "toolbars": {
+      "navigation": [
+        "PanelToggle",
+        "PanelWidthSpacer",
+        "Back",
+        "Forward",
+        "Reload",
+        "AddressField",
+        "Spacer",
+        "Extensions",
+        "VPNButton",
+        "UpdateButton",
+        "AccountButton"
+      ]
+    },
+    "translate": {
+      "enabled": true
+    },
+    "workspaces": {
+      "link_routes": [],
+      "list": [
+        {
+          "icon": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M3.5 8.5V11.9648C3.5 12.2992 3.66819 12.6099 3.97304 12.7472C4.63034 13.0433 5.97266 13.5 8 13.5C10.0273 13.5 11.3697 13.0433 12.027 12.7472C12.3318 12.6099 12.5 12.2992 12.5 11.9648V8.5M14.4182 5.54402L8.0237 8.98724C8.00891 8.9952 7.99109 8.9952 7.9763 8.98724L1.58176 5.54402C1.5467 5.52515 1.5467 5.47485 1.58176 5.45598L7.9763 2.01276C7.99109 2.0048 8.00891 2.0048 8.0237 2.01276L14.4182 5.45598C14.4533 5.47485 14.4533 5.52515 14.4182 5.54402Z\" stroke-linecap=\"round\"/>\n  <path d=\"M14.5 5.5V10.5\" stroke-linecap=\"round\"/>\n  <path d=\"M14.5 12.5V13.5\" stroke-linecap=\"round\"/>\n</svg>\n",
+          "iconId": 4,
+          "id": 1777314598691.0,
+          "name": "Datum"
+        },
+        {
+          "icon": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M7.729 11.229L14.5 5.5L15.5 0.5L10.5 1.5L4.771 8.271\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M12.5 3.5L7.5 8.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M0.5 14L4.086 10.414L1.586 7.914L3 6.5L9.5 13L8.086 14.414L5.586 11.914L2 15.5L0.5 14Z\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n",
+          "iconId": 16,
+          "id": 1774799955961.0,
+          "name": "Job Hunt"
+        },
+        {
+          "icon": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M13.5 3.5H15.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M10.5 6.5H2C1.60218 6.5 1.22064 6.34196 0.93934 6.06066C0.658035 5.77936 0.5 5.39782 0.5 5V2C0.5 1.60218 0.658035 1.22064 0.93934 0.93934C1.22064 0.658035 1.60218 0.5 2 0.5H10.5L13.5 1.5V5.5L10.5 6.5Z\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M7.5 6.5L6.687 10.565C6.63667 10.8169 6.68525 11.0786 6.82266 11.2957C6.96006 11.5128 7.17575 11.6687 7.425 11.731L9.364 12.216C9.68846 12.2972 9.97649 12.4844 10.1823 12.7481C10.3881 13.0117 10.5 13.3365 10.5 13.671V15.5H0.5V13.427C0.499917 13.1484 0.57743 12.8753 0.723853 12.6382C0.870276 12.4012 1.07982 12.2096 1.329 12.085L2.063 11.719C2.19933 11.6507 2.31824 11.5521 2.41062 11.4308C2.503 11.3094 2.56641 11.1686 2.596 11.019L3.5 6.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M10.5 0.5V6.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M2.5 4.5H5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M2.5 2.5H5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n",
+          "iconId": 18,
+          "id": 1784135713105.0,
+          "name": "Modding"
+        },
+        {
+          "icon": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M4.5 6.5V8.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M3.5 7.5H5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M15.475 12.28L14.5 6.00002C14.5006 5.38004 14.2709 4.78195 13.8553 4.32185C13.4398 3.86175 12.8681 3.57247 12.2513 3.51016C11.6344 3.44785 11.0164 3.61697 10.5173 3.98467C10.0181 4.35238 9.67339 4.89244 9.55002 5.50002H6.45002C6.32664 4.89244 5.98192 4.35238 5.48275 3.98467C4.98359 3.61697 4.3656 3.44785 3.74877 3.51016C3.13193 3.57247 2.56025 3.86175 2.1447 4.32185C1.72916 4.78195 1.49939 5.38004 1.50002 6.00002L0.525016 12.28C0.482593 12.4695 0.496246 12.6672 0.56431 12.8491C0.632373 13.0309 0.751903 13.189 0.908308 13.304C1.06471 13.4191 1.25123 13.4861 1.44509 13.497C1.63895 13.5078 1.83177 13.4619 2.00002 13.365L6.50002 10.5H9.50002L14 13.365C14.1683 13.4619 14.3611 13.5078 14.5549 13.497C14.7488 13.4861 14.9353 13.4191 15.0917 13.304C15.2481 13.189 15.3677 13.0309 15.4357 12.8491C15.5038 12.6672 15.5174 12.4695 15.475 12.28Z\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <line x1=\"11.5\" y1=\"6\" x2=\"11.5\" y2=\"7\"/>\n  <line x1=\"10.5\" y1=\"8\" x2=\"10.5\" y2=\"9\"/>\n  <line x1=\"12.5\" y1=\"8\" x2=\"12.5\" y2=\"9\"/>\n</svg>\n",
+          "iconId": 7,
+          "id": 1771694668250.0,
+          "name": "Gaming"
+        }
+      ]
+    }
+  },
+  "webkit": {
+    "webprefs": {
+      "force_dark_mode_enabled": false
+    }
+  }
+}

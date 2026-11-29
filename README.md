@@ -15,11 +15,12 @@ Automates full reproduction of a Hyprland + Quickshell desktop, from a bare Arch
 - **Shell environment**: zsh as the login shell, oh-my-zsh + powerlevel10k (both pinned), `ZDOTDIR` relocated to `~/.config/zsh`
 - **Languages**: C, C++ (gcc, clang) and Python everywhere; Rust (rustup), Go, Node.js with the `languages` profile
 - **File management**: Yazi (terminal), Thunar (GUI)
-- **Browsers**: Vivaldi, LibreWolf, qutebrowser
+- **Browsers**: Vivaldi (native Wayland via `config/vivaldi-stable.conf`; settings seeded from an allowlisted capture, see Vivaldi below), LibreWolf, qutebrowser
 - **Launcher**: Rofi, custom retrowave-themed launcher (Alt + h/j/k/l, Alt + d/u vim motions, matching Kitty) and power menu
 - **Communication**: Teams (Flatpak), Discord and Spotify (`personal` profile)
 - **Gaming**: Steam, MangoHud, gamescope (multilib, `gaming` profile)
 - **VPN**: Surfshark via raw WireGuard configs — no GUI/CLI client installed
+- **SSH**: one `ssh-agent` per login session (systemd user unit), so a key's passphrase is asked once per session (see SSH below)
 - **Peripherals**: Xbox controller support via xpadneo, built from source (DKMS)
 
 Official Arch repos, source builds, or GitHub release tarballs only — no AUR helper anywhere in the install path. Everything from outside pacman/Flatpak is pinned to an exact commit or release in `packages/sources.txt`.
@@ -32,9 +33,9 @@ Official Arch repos, source builds, or GitHub release tarballs only — no AUR h
   - `02-build-from-source.sh` — Quickshell (rebuilt when its pin, Qt or cpptrace changes), grimblast, xpadneo, then each active profile's `scripts/lib/builds/<profile>.sh` (security: Burp, Metasploit). All at their `sources.txt` pins.
   - `03-nix-install.sh` — Determinate Systems installer, flakes/devShells only (never used for system/DE management); upgrades only when a new release is out
   - `04-fonts.sh` — Departure Mono
-  - `05-dotfiles-copy.sh` — whole config directories (git-tracked files only), zsh as login shell, pinned oh-my-zsh + powerlevel10k, rice activation + theme generation, prunes files the repo no longer ships
-  - `06-services.sh` — SDDM theme deployment, service enablement, `/home` snapper config + timers
-- **`config/`** — dotfiles copied into place. Mostly mirrors real `~/.config` paths; `config/rices/` holds the switchable themes.
+  - `05-dotfiles-copy.sh` — every directory and file listed in `scripts/lib/dotfiles.sh` (git-tracked files only), the `~/.ssh/config` Include, zsh as login shell, pinned oh-my-zsh + powerlevel10k, rice activation + theme generation, Vivaldi seed, prunes files the repo no longer ships
+  - `06-services.sh` — SDDM theme deployment, service enablement (incl. the `ssh-agent` user unit), `/home` snapper config + timers
+- **`config/`** — dotfiles copied into place. Mostly mirrors real `~/.config` paths (`config/ssh/config.d/` goes to `~/.ssh/config.d/`); `config/rices/` holds the switchable themes. What lands where is listed once, in `scripts/lib/dotfiles.sh`.
 - **`packages/`** — what gets installed:
   - `base.txt` (every machine) and `profiles/<name>.txt` (on by default, skippable per machine, see Usage): pacman lists, comment/blank-line filtered, installed with `--needed`
   - `flatpak-packages.txt`
@@ -43,6 +44,7 @@ Official Arch repos, source builds, or GitHub release tarballs only — no AUR h
 - **`hosts/`** — one `<hostname>.conf` per machine recording which profiles it skips. Written by `install.sh`/`update.sh` `--skip`/`--only`, read by every later run.
 - **`scripts/lib/`** — shared by the stages and tools:
   - `common.sh`: logging, `copy_plain` + the managed-files manifest
+  - `dotfiles.sh`: the dotfile map (repo path → live path), plus what drift-check treats as runtime state. Read by `05`, `tools/drift-check.sh` and `verify-repo.sh`, so adding a dotfile is one line here
   - `profiles.sh`: profile selection (`--skip`/`--only`, host files)
   - `sources.sh`: pinned checkouts (`packages/sources.txt`)
   - `snapshots.sh`: snapper/snap-pac/rollback/backup mechanism (configs, hooks, tools, timers), used by `01`, `06` and `tools/setup-snapshots.sh`
@@ -50,6 +52,7 @@ Official Arch repos, source builds, or GitHub release tarballs only — no AUR h
   - `verify-repo.sh`: the repo linter (below)
 - **`tools/`** — standalone helpers, not run by `install.sh`:
   - `sync-packages.sh`: package lists vs. what's installed (also run by `update.sh`)
+  - `drift-check.sh`: live dotfiles vs. the repo, both directions (below); `drift-ignore.txt` lists the `~/.config` entries that are app state, not config
   - `bump-sources.sh`: move `sources.txt` pins to upstream's latest, keeping only what passes the VM test
   - `vm/`: throwaway QEMU/KVM test VM. `vm.sh` drives it, `guest-install.sh` scripts the "Before you start" steps inside it (packages from `base-packages.txt`), `checks.sh` holds the post-install assertions
   - snapshot setup, subvolume conversion, Vivaldi capture
@@ -60,7 +63,7 @@ Official Arch repos, source builds, or GitHub release tarballs only — no AUR h
 - **`install.sh`** — entry point. Sets `core.hooksPath` so the linter runs on commit, runs all staged scripts in order, takes a clean-install baseline snapshot. Keeps the clone (`update.sh` runs from it) unless given `--delete-repo`.
 - **`update.sh`** — reconciles an installed machine with the repo, see "Updating an existing machine".
 
-`scripts/lib/verify-repo.sh` is a repo linter wired into the `pre-commit` git hook (and CI) — checks `copy_plain` sources and `CONFIG_DIRS` exist, every listed package exists in the official repos (catches AUR names, typos, and packages dropped upstream), `hosts/*.conf` only name existing profiles, README stage-range accuracy, and script header conventions.
+`scripts/lib/verify-repo.sh` is a repo linter wired into the `pre-commit` git hook (and CI) — checks every source in `scripts/lib/dotfiles.sh` exists, every listed package exists in the official repos (catches AUR names, typos, and packages dropped upstream), `hosts/*.conf` only name existing profiles, README stage-range accuracy, and script header conventions.
 
 ## Before you start
 
@@ -122,7 +125,15 @@ The clone is kept afterwards, since `update.sh` runs from it. Add `--delete-repo
 
 List edits land in the working tree; commit them (the next `update.sh` refuses a dirty tree).
 
-**Dotfiles.** Every file the dotfiles stage installs is recorded, with its sha256, in `~/.local/state/camarena-arch-setup/managed-files`. On the next run a file still matching its recorded hash is overwritten in place (no `.bak`), and one the repo no longer ships is deleted. A file edited in place since (hash mismatch), or one the repo never installed that would be overwritten with different content, is moved to `<path>.bak.<timestamp>` first, and the run ends with a warning listing them, so a live edit is never silently lost. Files the repo doesn't ship (shell history, oh-my-zsh's cache, Vivaldi profile, GTK bookmarks) are never touched. `tools/drift-check.sh` shows such edits before an update: it classifies every managed file as identical, stale (an older repo version), edited locally, or conflicting (edited locally and changed in the repo).
+**Dotfiles.** Every file the dotfiles stage installs is recorded, with its sha256, in `~/.local/state/camarena-arch-setup/managed-files`. On the next run a file still matching its recorded hash is overwritten in place (no `.bak`), and one the repo no longer ships is deleted. A file edited in place since (hash mismatch), or one the repo never installed that would be overwritten with different content, is moved to `<path>.bak.<timestamp>` first, and the run ends with a warning listing them, so a live edit is never silently lost. Files the repo doesn't ship (shell history, oh-my-zsh's cache, Vivaldi profile, GTK bookmarks) are never touched. `tools/drift-check.sh` (read-only) shows such edits before an update, and what the repo is missing. Repo to live, it classifies every managed file as identical, STALE (an older repo version), LOCAL-EDIT, CONFLICT (edited locally and changed in the repo) or MISSING. Live to repo, it reports LIVE-ONLY files in any directory the repo manages (runtime state such as oh-my-zsh, shell history and the active rice excluded), OLD-PATH files at paths the repo used to ship, and UNMANAGED top-level `~/.config` entries that are neither deployed nor listed as app state in `tools/drift-ignore.txt`. Every LIVE-ONLY or UNMANAGED line is a decision: add it to `scripts/lib/dotfiles.sh` and `config/`, or to the ignore list.
+
+## SSH
+
+`config/systemd/user/ssh-agent.service` runs one agent per login at `$XDG_RUNTIME_DIR/ssh-agent.socket`; `config/environment.d/ssh-agent.conf` points the UWSM session at it and `config/zsh/.zprofile` does the same for TTY logins. `06-services.sh` enables it and masks `gcr-ssh-agent`, whose socket would otherwise override `SSH_AUTH_SOCK`. Host blocks live in `config/ssh/config.d/*.conf` (GitHub: `AddKeysToAgent yes`, so the first push of a session asks for the passphrase and caches the key until logout); `05` adds `Include ~/.ssh/config.d/*.conf` to the top of `~/.ssh/config`, which itself stays local for hosts that shouldn't be public. Keys are never in the repo: put `~/.ssh/github` in place by hand.
+
+## Vivaldi
+
+Flags (native Wayland) live in `config/vivaldi-stable.conf`, the file Arch's `vivaldi` wrapper reads (`vivaldi-flags.conf` is not read). Settings: tune Vivaldi, then `tools/capture-vivaldi.sh` writes `config/vivaldi/Preferences` from an **allowlist** of settings sections (appearance, tabs, toolbars, panels, quick commands, themes, search engines and so on). Everything else in a live `Preferences` is browser state (sessions, sign-in, sync, recent paths), which doesn't belong in a public repo. `05` seeds a profile only when none exists, so it never clobbers a live one. `Bookmarks` is copied whole and extensions are force-installed by policy from `config/vivaldi/extensions.txt`.
 
 ## Testing in a VM
 
@@ -212,8 +223,8 @@ snap-pac pre/post pairs on every pacman run, daily timeline snapshots (7 daily +
 
 ## Hardware targets
 
-- **Desktop (`prometheus`)**: Intel Core i9-13900K, discrete NVIDIA RTX 4080, 1440p. Skips `dev`, `media`, `security` (`hosts/prometheus.conf`).
-- **Laptop (`prometheus-laptop`)**: NVIDIA GTX 1650 Mobile + Intel iGPU (PRIME hybrid), 4K 15" panel at 1.5x scale. Skips `rgb` (`hosts/prometheus-laptop.conf`).
+- **Desktop (`prometheus`)**: Intel Core i9-13900K, discrete NVIDIA RTX 4080, 1440p. Installs every profile (`hosts/prometheus.conf`).
+- **Laptop (`prometheus-laptop`)**: NVIDIA GTX 1650 Mobile + Intel iGPU (PRIME hybrid), 4K 15" panel at 1.5x scale. Skips `cuda`, `rgb`, `media` (`hosts/prometheus-laptop.conf`).
 
 Both run the same config. On the laptop the Intel iGPU drives the display and nothing forces NVIDIA globally; run an app on the dGPU with `prime-run <app>` (`nvidia-prime`, in the `nvidia` profile).
 

@@ -1,19 +1,23 @@
 #!/usr/bin/env bash
-# Read-only. Classifies every repo-managed dotfile on this machine.
+# Read-only. Compares this machine's dotfiles against the repo, both ways.
 #   STALE         live = an older committed version; repo has moved on
 #   LOCAL-EDIT    live matches no committed version, repo untouched since clone
 #   CONFLICT      live matches no committed version AND repo changed it since clone
 #   MISSING       in repo, not deployed here
 #   OLD-PATH      live file at a path the repo used to ship (renamed/removed)
-#   LIVE-ONLY     live file the repo has never had
+#   LIVE-ONLY     live file in a repo-managed directory the repo has never had
+#   UNMANAGED     top-level ~/.config entry the repo doesn't manage and
+#                 tools/drift-ignore.txt doesn't list as app state
 # Run before update.sh on a machine where config may have been edited in
 # place: LOCAL-EDIT and CONFLICT are what update.sh would move aside.
-# The directory mapping mirrors scripts/05-dotfiles-copy.sh; keep in sync.
+# What's managed comes from scripts/lib/dotfiles.sh, the same list
+# 05-dotfiles-copy.sh deploys from.
 # Usage: tools/drift-check.sh [-d]   (-d: diff repo -> live for LOCAL-EDIT/CONFLICT)
 set -uo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SHOW_DIFF="${1:-}"
 declare -A n=()
+source "$REPO/scripts/lib/dotfiles.sh"
 
 clone_epoch=$(stat -c %W "$REPO/.git")
 [[ $clone_epoch -gt 0 ]] || clone_epoch=$(git -C "$REPO" log --reverse --format=%ct | head -1)
@@ -57,36 +61,65 @@ pair() {
     done < <(git -C "$REPO/$srel" ls-files -z --cached --others --exclude-standard -- .)
 }
 
-# Same mapping as scripts/05-dotfiles-copy.sh
-for dir in quickshell hypr kitty nvim rofi Thunar gtk-3.0 gtk-4.0 git zsh rices; do
-    pair "config/$dir" "$HOME/.config/$dir"
-done
-pair  config/rgb/profiles                "$HOME/.config/rgb/profiles"
-check config/rgb/rgb.py                  "$HOME/.config/rgb/rgb.py"
-check config/rgb/rgb                     "$HOME/.local/bin/rgb"
-check config/systemd/user/openrgb.service "$HOME/.config/systemd/user/openrgb.service"
-check config/mimeapps.list               "$HOME/.config/mimeapps.list"
-pair  config/environment.d               "$HOME/.config/environment.d"
+is_runtime() {
+    local p=$1 pat
+    for pat in "${DRIFT_RUNTIME[@]}"; do
+        # shellcheck disable=SC2053  # glob match on purpose
+        [[ $p == $pat ]] && return 0
+    done
+    return 1
+}
 
-# Live files the repo doesn't currently ship. zsh/git/rices skipped:
-# oh-my-zsh, history, .active and other runtime state live there.
-for dir in quickshell hypr kitty nvim rofi Thunar; do
-    live="$HOME/.config/$dir"
+# Repo -> live: every managed file
+for entry in "${DOTFILE_DIRS[@]}"; do
+    pair "config/$(dotfile_src "$entry")" "$(dotfile_dest "$entry")"
+done
+for entry in "${DOTFILE_FILES[@]}"; do
+    check "config/$(dotfile_src "$entry")" "$(dotfile_dest "$entry")"
+done
+
+# Live -> repo: files in managed directories the repo doesn't ship
+declare -A seen=()
+for entry in "${DOTFILE_DIRS[@]}" "${DRIFT_SCAN_DIRS[@]}"; do
+    src=$(dotfile_src "$entry"); live=$(dotfile_dest "$entry")
     [[ -d $live ]] || continue
     while IFS= read -r -d '' rel; do
-        r="config/$dir/$rel"
+        path="$live/$rel"
+        [[ -n ${seen[$path]:-} ]] && continue
+        seen[$path]=1
+        is_runtime "$path" && continue
+        r="config/$src/$rel"
         [[ -e $REPO/$r ]] && continue
         git -C "$REPO" check-ignore -q "$r" && continue
         if [[ -n $(git -C "$REPO" log --all --format=%h -1 -- "$r") ]]; then
-            report OLD-PATH "$live/$rel"
+            report OLD-PATH "$path"
         else
-            report LIVE-ONLY "$live/$rel"
+            report LIVE-ONLY "$path"
         fi
     done < <(cd "$live" && find . -type f -not -name '*.bak.*' -printf '%P\0')
 done
 
+# Everything else in ~/.config: managed by the repo, known app state, or
+# something you configured by hand that the repo doesn't know about yet.
+declare -A managed_top=()
+for entry in "${DOTFILE_DIRS[@]}" "${DOTFILE_FILES[@]}" "${DRIFT_SCAN_DIRS[@]}"; do
+    d=$(dotfile_dest "$entry")
+    [[ $d == "$HOME/.config/"* ]] || continue
+    d=${d#"$HOME/.config/"}
+    managed_top[${d%%/*}]=1
+done
+mapfile -t ignore_pats < <(grep -vE '^\s*#|^\s*$' "$REPO/tools/drift-ignore.txt" 2>/dev/null)
+while IFS= read -r -d '' top; do
+    [[ -n ${managed_top[$top]:-} ]] && continue
+    for pat in "${ignore_pats[@]}"; do
+        # shellcheck disable=SC2053
+        [[ $top == $pat ]] && continue 2
+    done
+    report UNMANAGED "$HOME/.config/$top"
+done < <(cd "$HOME/.config" && find . -mindepth 1 -maxdepth 1 -not -name '*.bak.*' -printf '%P\0' | sort -z)
+
 echo "== summary:"
-for k in SAME STALE LOCAL-EDIT CONFLICT MISSING OLD-PATH LIVE-ONLY; do
+for k in SAME STALE LOCAL-EDIT CONFLICT MISSING OLD-PATH LIVE-ONLY UNMANAGED; do
     printf '   %-13s %s\n' "$k" "${n[$k]:-0}"
 done
-echo "   .bak files    $(find "$HOME/.config" -name '*.bak.*' 2>/dev/null | wc -l)"
+echo "   .bak files    $(find "$HOME/.config" "$HOME/.ssh" -name '*.bak.*' 2>/dev/null | wc -l)"

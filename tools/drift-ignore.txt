@@ -1,0 +1,50 @@
+# Top-level ~/.config entries drift-check.sh does NOT report as UNMANAGED:
+# app state, caches and settings apps rewrite themselves, not hand-written
+# config. Bash glob patterns, one per line. Anything in ~/.config that is
+# neither here nor deployed by scripts/lib/dotfiles.sh shows up as
+# UNMANAGED: either add it to the repo or list it here.
+
+# Browsers (profiles; Vivaldi's tuning is captured by tools/capture-vivaldi.sh)
+vivaldi
+BraveSoftware
+chromium
+google-chrome
+microsoft-edge
+mozilla
+opera
+
+# Apps that keep their own state
+discord
+spotify
+libreoffice
+OpenRGB
+pulse
+dconf
+ibus
+gh
+matplotlib
+menus
+procps
+virt-viewer
+libvirt
+pavucontrol.ini
+htop
+user-dirs.dirs
+user-dirs.locale
+
+# Toolchains
+go
+nix
+NuGet
+
+# Games
+Slippi Launcher
+SlippiOnline
+SlippiPlayback
+StardewValley
+unity3d
+Vampire_Survivors*
+
+# KDE leftovers from apps run outside Plasma
+dolphinrc
+trashrc

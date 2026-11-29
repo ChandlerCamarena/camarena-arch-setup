@@ -22,37 +22,34 @@ if [[ "$(getent passwd "$USER" | cut -d: -f7)" != /usr/bin/zsh ]]; then
     sudo chsh -s /usr/bin/zsh "$USER"
 fi
 
-# Whole directories: a new file under config/<dir>/ deploys without an
-# edit here, and one removed from the repo is pruned (prune_managed below).
-# Executable bits come from git.
-CONFIG_DIRS=(quickshell hypr kitty nvim rofi Thunar gtk-3.0 gtk-4.0)
-log "Copying config directories: ${CONFIG_DIRS[*]}..."
-for dir in "${CONFIG_DIRS[@]}"; do
-    copy_plain "$CONFIG_SRC/$dir/." "$HOME/.config/$dir"
+# What goes where: scripts/lib/dotfiles.sh, shared with tools/drift-check.sh.
+# Executable bits come from git; anything removed from the repo is pruned
+# (prune_managed below).
+source "$SCRIPT_DIR/lib/dotfiles.sh"
+for entry in "${DOTFILE_DIRS[@]}"; do
+    copy_plain "$CONFIG_SRC/$(dotfile_src "$entry")/." "$(dotfile_dest "$entry")"
+done
+for entry in "${DOTFILE_FILES[@]}"; do
+    copy_plain "$CONFIG_SRC/$(dotfile_src "$entry")" "$(dotfile_dest "$entry")"
 done
 
-log "Copying rices (theme.json + wallpaper.png per rice, plus switch.sh)..."
-copy_plain "$CONFIG_SRC/rices/." "$HOME/.config/rices"
-
-if command_exists openrgb; then
-    log "Copying RGB config (declarative OpenRGB profiles, see config/rgb/rgb.py)..."
-    copy_plain "$CONFIG_SRC/rgb/rgb.py"                   "$HOME/.config/rgb/rgb.py"
-    copy_plain "$CONFIG_SRC/rgb/profiles/."               "$HOME/.config/rgb/profiles"
-    copy_plain "$CONFIG_SRC/rgb/rgb"                      "$HOME/.local/bin/rgb"
-    copy_plain "$CONFIG_SRC/systemd/user/openrgb.service" "$HOME/.config/systemd/user/openrgb.service"
-    if [[ ! -x "$HOME/.config/rgb/venv/bin/python" ]]; then
-        log "Creating RGB venv with openrgb-python (not packaged in official repos)..."
-        python -m venv "$HOME/.config/rgb/venv"
-        "$HOME/.config/rgb/venv/bin/pip" install --quiet openrgb-python
-    fi
-else
-    log "openrgb not installed, skipping RGB config."
+if command_exists openrgb && [[ ! -x "$HOME/.config/rgb/venv/bin/python" ]]; then
+    log "Creating RGB venv with openrgb-python (not packaged in official repos)..."
+    python -m venv "$HOME/.config/rgb/venv"
+    "$HOME/.config/rgb/venv/bin/pip" install --quiet openrgb-python
 fi
 
-copy_plain "$CONFIG_SRC/mimeapps.list" "$HOME/.config/mimeapps.list"
-copy_plain "$CONFIG_SRC/environment.d/." "$HOME/.config/environment.d"
-copy_plain "$CONFIG_SRC/git/."         "$HOME/.config/git"
-copy_plain "$CONFIG_SRC/zsh/."         "$HOME/.config/zsh"
+# ~/.ssh/config itself stays local (hosts you'd rather not publish go
+# there); the repo's host blocks live in ~/.ssh/config.d/ and are pulled
+# in by an Include that must sit above every Host block to apply globally.
+log "Wiring ~/.ssh/config.d into ~/.ssh/config..."
+chmod 700 "$HOME/.ssh"
+SSH_INCLUDE='Include ~/.ssh/config.d/*.conf'
+if ! grep -qxF "$SSH_INCLUDE" "$HOME/.ssh/config" 2>/dev/null; then
+    { echo "$SSH_INCLUDE"; echo; cat "$HOME/.ssh/config" 2>/dev/null || true; } > "$HOME/.ssh/config.new"
+    mv "$HOME/.ssh/config.new" "$HOME/.ssh/config"
+fi
+chmod 600 "$HOME/.ssh/config"
 
 # Pinned in packages/sources.txt. A plain checkout instead of oh-my-zsh's
 # installer: the installer always fetches master, and .zshrc is ours anyway.
