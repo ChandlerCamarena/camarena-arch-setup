@@ -679,7 +679,7 @@
       "show_toggle": false,
       "window_defaults": {
         "barVisible": true,
-        "contentVisible": true,
+        "contentVisible": false,
         "selectedPanel": "PanelDownloads",
         "width": 400
       }
