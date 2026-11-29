@@ -64,6 +64,7 @@ network-manager-applet
 networkmanager
 ninja
 noto-fonts
+noto-fonts-cjk
 noto-fonts-emoji
 nvtop
 otf-geist-mono-nerd
