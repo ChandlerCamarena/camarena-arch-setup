@@ -31,11 +31,23 @@ pavucontrol.ini
 htop
 user-dirs.dirs
 user-dirs.locale
+Surfshark
+teams-for-linux
+xarchiver
+npm
+nwg-look
+qutebrowser
 
 # Generated or rewritten by apps (yazi/theme.toml comes from generate-yazi.sh;
 # xfce4/xfconf is Thunar's own settings store)
 yazi
 xfce4
+
+# Per-machine, kept out of the repo for now (the laptop's uwsm env differs from
+# prometheus; see the per-host settings item in TODO.md)
+uwsm
+fontconfig
+autostart
 
 # Other projects
 job-pipeline

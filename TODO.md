@@ -5,17 +5,10 @@ Tick items off here (or delete them) in the same commit that does them.
 
 ## Next up (manual, outside the repo)
 
-- [ ] **Roll out the ssh-agent + dotfiles-map change** on each machine: `./update.sh`, then log out and back in (environment.d is only read at login). Check: `systemctl --user is-active ssh-agent`, `echo $SSH_AUTH_SOCK` ends in `ssh-agent.socket`, first `git pull` asks for the passphrase, the second doesn't.
-- [ ] Delete the old `Host github.com` block from `~/.ssh/config` on each machine; `~/.ssh/config.d/github.conf` replaces it. Keep anything private (homelab hosts) in `~/.ssh/config`, it never goes in the repo.
-- [ ] **Vivaldi rice rollout on prometheus**: after `./update.sh`, delete the copies the tarball put in the old flat location (`~/.config/hypr/scripts/{vivaldi-rice,render-template,generate-thunar-css,generate-vivaldi-css}.sh`; drift-check lists them as LIVE-ONLY), then quit Vivaldi and run `~/.config/hypr/scripts/vivaldi/vivaldi-rice.sh render` once so the launcher override points at the new path. `status` should show the new path on the `launcher:` line.
-- [ ] **Vivaldi settings:** capture with `tools/capture-vivaldi.sh`, review the diff, commit. Capture is an allowlist; if a setting you changed doesn't show up, find its key (paths only: compare `Preferences.rice-orig` with `Preferences`) and add its section.
-- [ ] **Bookmarks on the laptop**: if it has its own SSH key rather than a copy of `~/.ssh/github`, add its public key (type and key only) to `config/vivaldi/bookmarks.recipients`, re-run `tools/capture-vivaldi.sh --bookmarks` on prometheus, commit; then quit Vivaldi on the laptop and run `tools/restore-vivaldi-bookmarks.sh`.
-- [ ] Ask GitHub Support to purge cached views of the scrubbed commits (old Preferences and plaintext Bookmarks), and check the repo has no forks: `gh api repos/ChandlerCamarena/camarena-arch-setup/forks --jq length`.
+- [ ] Laptop: check `grep -n 'Host github.com' ~/.ssh/config` and delete the old block if it's there (done on prometheus); `~/.ssh/config.d/github.conf` replaces it. Keep anything private (homelab hosts) in `~/.ssh/config`, it never goes in the repo.
+- [ ] **GitHub Support ticket is open** to remove `refs/pull/2/head` and `refs/pull/3/head` and purge cached views; those PR refs still hold the scrubbed blobs (old Preferences, plaintext Bookmarks). Done when `git ls-remote https://github.com/ChandlerCamarena/camarena-arch-setup.git | grep pull` no longer lists #2 and #3. Also confirm no forks: `gh api repos/ChandlerCamarena/camarena-arch-setup/forks --jq length`.
 - [ ] **Vivaldi rice visual check** on the real browser: tabs, address bar dropdown, Quick Commands, menus, start page. Fix selectors via `vivaldi-rice.sh inspect`. Nothing has been looked at on real Vivaldi yet.
-- [ ] Laptop: launch Vivaldi once, quit, `vivaldi-rice.sh setup`, Dark Reader import.
-- [ ] Enable **Settings → Actions → General → Workflow permissions → "Allow GitHub Actions to create and approve pull requests"**, then run **Actions → bump-sources → Run workflow** once by hand to confirm CI works on GitHub's runners (first run ever; expect a fix or two).
-- [ ] Laptop (`prometheus-laptop`, hostname already set): reset to `origin/main`, clear AUR/manual leftovers, `./update.sh`.
-- [ ] Laptop GPU check: `hyprctl systeminfo | grep -i gpu` (Hyprland should render on the Intel iGPU) and `nvidia-smi` (no processes while idle).
+- [ ] Laptop: Dark Reader import (`~/.config/vivaldi-mods/darkreader.json`).
 
 ## Features
 
@@ -23,7 +16,6 @@ Tick items off here (or delete them) in the same commit that does them.
 - [ ] **Pin Burp Suite and the Nix installer** in `packages/sources.txt`; both still download "latest" at install time, the last unpinned installs.
 - [ ] **Neovim plugins in the bump pipeline.** `config/nvim/lazy-lock.json` is pinned but never bumped; add a `Lazy update` + VM test step to `tools/bump-sources.sh`.
 - [ ] **Per-host Hyprland settings.** Let `hosts/` carry more than `skip=`: a per-host Lua overlay (monitors, env) loaded by `hyprland.lua`, starting with the laptop's 4K panel.
-- [ ] **NVIDIA runtime power management on the laptop** (dGPU fully off when idle), if battery life needs it after the GPU check.
 - [ ] **Sign commits with the SSH key** (`gpg.format = ssh`, `user.signingkey`, `commit.gpgsign = true` in `config/git/config`, plus an `allowed_signers` file). Free now that the agent holds the key; gets the Verified badge on GitHub.
 - [ ] **Drift check inside `update.sh`**: run `tools/drift-check.sh` before the dotfiles stage and stop on LOCAL-EDIT/CONFLICT unless `--force`, instead of only reporting moved-aside files afterwards.
 - [ ] **Custom icon theme** matching the sharp/bevel aesthetic. Multi-session scope.
