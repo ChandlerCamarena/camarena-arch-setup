@@ -35,6 +35,7 @@ fwupd
 gcc
 gdb
 git
+git-filter-repo
 glib2-devel
 glm
 grim
