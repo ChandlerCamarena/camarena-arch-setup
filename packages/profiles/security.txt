@@ -35,3 +35,5 @@ ruby
 ruby-bundler
 tcpdump
 wireshark-qt
+# socat            - socket relay: port forwarding, pivoting, shell handling
+socat
