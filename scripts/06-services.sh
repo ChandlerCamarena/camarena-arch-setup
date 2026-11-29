@@ -52,7 +52,7 @@ fi
 # sets SSH_AUTH_SOCK after environment.d does, which would silently win.
 log "Enabling ssh-agent.service (user)..."
 systemctl --user daemon-reload
-systemctl --user enable ssh-agent.service
+systemctl --user enable --now ssh-agent.service
 if systemctl --user cat gcr-ssh-agent.socket &>/dev/null; then
     log "Masking gcr-ssh-agent (it would override SSH_AUTH_SOCK)..."
     systemctl --user mask gcr-ssh-agent.socket gcr-ssh-agent.service

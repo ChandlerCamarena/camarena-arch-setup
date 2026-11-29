@@ -247,7 +247,14 @@ cmd_render() {
   render_darkreader
   install_desktop_override
   if ! is_running; then
-    if [[ -f "$PREFS" ]]; then apply_prefs; fi
+    # Fresh machine: 05 may have seeded Preferences, but Local State only
+    # exists once Vivaldi has run. The next update.sh (Vivaldi closed)
+    # or a launch through this script applies the theme.
+    if [[ -f "$PREFS" && -f "$LOCAL_STATE" ]]; then
+      apply_prefs
+    else
+      log "Vivaldi has not run on this machine yet; theme applies on a later update.sh"
+    fi
   elif [[ "${VIVALDI_RICE_RESTART:-0}" == 1 ]]; then
     restart_vivaldi
   else
