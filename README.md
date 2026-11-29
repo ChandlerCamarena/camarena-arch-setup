@@ -13,7 +13,7 @@ Automates full reproduction of a Hyprland + Quickshell desktop, from a bare Arch
 - **Filesystem**: btrfs on both root drives, `@`/`@home`/`@log`/`@pkg`/`@snapshots` subvolume layout, snapper-managed, systemd-boot
 - **Terminal/editor**: Kitty, Neovim (see Editor below)
 - **Shell environment**: zsh as the login shell, oh-my-zsh + powerlevel10k (both pinned), `ZDOTDIR` relocated to `~/.config/zsh`
-- **Languages**: C, C++ (gcc, clang) and Python everywhere; Haskell, Go, Node.js, PowerShell with the `languages` profile
+- **Languages**: C, C++ (gcc, clang) and Python everywhere; Rust (rustup), Go, Node.js with the `languages` profile
 - **File management**: Yazi (terminal), Thunar (GUI)
 - **Browsers**: Vivaldi, LibreWolf, qutebrowser
 - **Launcher**: Rofi, custom retrowave-themed launcher (Alt + h/j/k/l, Alt + d/u vim motions, matching Kitty) and power menu
@@ -29,7 +29,7 @@ Official Arch repos, source builds, or GitHub release tarballs only — no AUR h
 - **`scripts/`** — staged install scripts (`00`–`06`), run in order by `install.sh`. Each stage is independently idempotent.
   - `00-preflight.sh` — connectivity/sudo checks
   - `01-pacman-packages.sh` — multilib, snapper bootstrap (so everything after is snapshot-protected), `base.txt` + active profiles via pacman, then Flatpak
-  - `02-build-from-source.sh` — Quickshell (rebuilt when its pin or Qt changes), grimblast, xpadneo, then each active profile's `scripts/lib/builds/<profile>.sh` (security: Burp, Metasploit; languages: PowerShell). All at their `sources.txt` pins.
+  - `02-build-from-source.sh` — Quickshell (rebuilt when its pin or Qt changes), grimblast, xpadneo, then each active profile's `scripts/lib/builds/<profile>.sh` (security: Burp, Metasploit). All at their `sources.txt` pins.
   - `03-nix-install.sh` — Determinate Systems installer, flakes/devShells only (never used for system/DE management); upgrades only when a new release is out
   - `04-fonts.sh` — Departure Mono
   - `05-dotfiles-copy.sh` — whole config directories (git-tracked files only), zsh as login shell, pinned oh-my-zsh + powerlevel10k, rice activation + theme generation, prunes files the repo no longer ships
@@ -96,7 +96,7 @@ Run from a fresh Arch base install (post-`pacstrap`, post-chroot, already booted
 | `rgb` | OpenRGB, plus the RGB config and service (`docs/rgb.md`); liquidctl for pump/fan control |
 | `gaming` | Steam, gamescope, gamemode, MangoHud, Prism Launcher, Wine |
 | `datum` | Vulkan / Project Datum graphics-driver toolchain (incl. pinned clang21/llvm21) |
-| `languages` | languages beyond base's C/C++/Python: Rust (rustup), Haskell (ghc, cabal, HLS), Go, Node.js (+ TS language server), PowerShell (Microsoft's release tarball) |
+| `languages` | languages beyond base's C/C++/Python: Rust (rustup), Go, Node.js (+ TS language server) |
 | `dev` | dev tooling: Docker, valgrind, PostgreSQL, SQLite, gh, direnv, uv, pipx |
 | `security` | recon/RE/pentest tooling, Burp Suite, Metasploit (built from source; `msfconsole`/`msfvenom`/`msfdb` on PATH) |
 | `media` | recording/streaming tooling |
@@ -133,7 +133,7 @@ Runs the repo as it is on disk, uncommitted changes included, against a clean in
 
 ## Pinned sources and CI
 
-`packages/sources.txt` pins everything installed from outside pacman/Flatpak: Quickshell, grimblast (hyprwm/contrib), xpadneo, oh-my-zsh, powerlevel10k, Metasploit (git commits) and PowerShell (release tag). Install and update build exactly those versions, so a fresh install months from now gets what was tested.
+`packages/sources.txt` pins everything installed from outside pacman/Flatpak: Quickshell, grimblast (hyprwm/contrib), xpadneo, oh-my-zsh, powerlevel10k, Metasploit (git commits). Install and update build exactly those versions, so a fresh install months from now gets what was tested.
 
 Pins don't move by themselves; `tools/bump-sources.sh` moves them:
 
@@ -155,7 +155,7 @@ The bump workflow needs **Settings → Actions → General → Workflow permissi
 
 Neovim with lazy.nvim (plugins pinned in `config/nvim/lazy-lock.json`) and native `vim.lsp.config`; every language server and formatter comes from pacman, not Mason.
 
-- **Language servers**: clangd (C/C++, background index + clang-tidy), pyright, bash-language-server, lua-language-server, qmlls (Quickshell QML), TypeScript and Haskell with `languages`
+- **Language servers**: clangd (C/C++, background index + clang-tidy), pyright, bash-language-server, lua-language-server, qmlls (Quickshell QML), TypeScript with `languages`
 - **Treesitter** highlighting and indent for every installed language (`main` branch; parsers built with `tree-sitter-cli`)
 - **Format on save** (conform.nvim): clang-format, ruff, stylua, shfmt, falling back to the language server
 - **Debugger** (nvim-dap + dap-ui) over gdb's built-in DAP for C/C++

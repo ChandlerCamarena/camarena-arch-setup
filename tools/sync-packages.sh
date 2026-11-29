@@ -231,7 +231,6 @@ declare -A repo_installed=(
     [/usr/local/bin/snap-boot-backup]="scripts/lib/snapshots.sh"
     [/usr/local/bin/snap-rollback]="scripts/lib/snapshots.sh"
     [/usr/local/bin/determinate-nixd]="Nix, 03-nix-install.sh"
-    [/usr/local/bin/pwsh]="PowerShell, languages profile"
     [$HOME/.local/bin/grimblast]="02-build-from-source.sh"
     [$HOME/.local/bin/rgb]="05-dotfiles-copy.sh"
     [$HOME/.local/bin/msfconsole]="Metasploit, security profile"

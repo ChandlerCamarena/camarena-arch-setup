@@ -6,8 +6,7 @@ Tick items off here (or delete them) in the same commit that does them.
 ## Next up (manual, outside the repo)
 
 - [ ] Enable **Settings → Actions → General → Workflow permissions → "Allow GitHub Actions to create and approve pull requests"**, then run **Actions → bump-sources → Run workflow** once by hand to confirm CI works on GitHub's runners (first run ever; expect a fix or two).
-- [ ] Desktop (`prometheus`): `git pull && ./update.sh`. Walk the package-list review (vim, wireguard-tools, zoxide, fwupd → lists; cuda, liquidctl, debootstrap, ... → `ignored.txt`), let Quickshell rebuild at its new pin, commit the list changes. Then remove the AUR PowerShell: `sudo pacman -Rns powershell-bin powershell-bin-debug`.
-- [ ] Laptop: `sudo hostnamectl hostname prometheus-laptop` **before** its first `update.sh` (otherwise it picks up the desktop's `hosts/prometheus.conf`), then `./update.sh`.
+- [ ] Laptop (`prometheus-laptop`, hostname already set): reset to `origin/main`, clear AUR/manual leftovers, `./update.sh`.
 - [ ] Laptop GPU check: `hyprctl systeminfo | grep -i gpu` (Hyprland should render on the Intel iGPU) and `nvidia-smi` (no processes while idle).
 - [ ] Vivaldi: re-capture the laptop's current profile with `tools/capture-vivaldi.sh`, review the diff, commit.
 

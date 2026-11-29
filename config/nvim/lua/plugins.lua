@@ -226,7 +226,7 @@ require("lazy").setup({
     build = ":TSUpdate",
     config = function()
       require("nvim-treesitter").install({
-        "bash", "c", "cpp", "haskell", "json", "lua", "markdown",
+        "bash", "c", "cpp", "json", "lua", "markdown",
         "markdown_inline", "python", "qmljs", "query", "tsx", "typescript",
         "vim", "vimdoc",
       })

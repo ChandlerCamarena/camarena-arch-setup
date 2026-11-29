@@ -86,12 +86,6 @@ at_pin() {
     [[ "$(git -C "$2" rev-parse HEAD 2>/dev/null)" == "$(source_get "$1" pin)" ]]
 }
 
-pwsh_at_pin() {
-    local v
-    v="$(timeout 120 pwsh -NoLogo -NoProfile -Command '$PSVersionTable.PSVersion.ToString()' 2>/dev/null)"
-    [[ "v$v" == "$(source_get powershell pin)" ]]
-}
-
 baseline_exists() {
     sudo snapper -c "$1" list | grep -q 'clean install'
 }
@@ -150,8 +144,8 @@ else
     check "rgb skipped: no RGB config deployed"    test ! -e "$HOME/.local/bin/rgb"
 fi
 if active languages; then
-    check "languages: pwsh at pinned version"      pwsh_at_pin
-    check "languages: Haskell LSP installed"       command -v haskell-language-server-wrapper
+    check "languages: rustup installed"            command -v rustup
+    check "languages: Go installed"                command -v go
 fi
 if active security; then
     check "security: Metasploit at pinned commit"  test "$(cat "$HOME/.local/src/metasploit-framework/.last-built-commit")" = "$(source_get metasploit pin)"

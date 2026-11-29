@@ -26,7 +26,7 @@ jobs:
     env:
       CACHE: /home/runner/.cache/camarena-arch-setup
     steps:
-      # An all-profiles VM (Steam, Haskell, Metasploit, ...) needs more than
+      # An all-profiles VM (Steam, CUDA, Metasploit, ...) needs more than
       # the runner's default free space
       - name: Free disk space
         run: |

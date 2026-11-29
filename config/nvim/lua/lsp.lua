@@ -98,13 +98,3 @@ vim.lsp.config("qmlls", {
   root_markers = { ".qmlls.ini", "shell.qml", ".git" },
 })
 vim.lsp.enable("qmlls")
-
--- Haskell (languages profile)
-vim.lsp.config("hls", {
-  capabilities = caps,
-  cmd = { "haskell-language-server-wrapper", "--lsp" },
-  filetypes = { "haskell", "lhaskell", "cabal" },
-  -- Literal names only (no globs), so a lone foo.cabal falls back to .git
-  root_markers = { "cabal.project", "stack.yaml", "package.yaml", "hie.yaml", ".git" },
-})
-vim.lsp.enable("hls")
