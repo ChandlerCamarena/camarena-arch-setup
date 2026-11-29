@@ -28,8 +28,8 @@ Official Arch repos, source builds, or GitHub release tarballs only — no AUR h
 
 - **`scripts/`** — staged install scripts (`00`–`06`), run in order by `install.sh`. Each stage is independently idempotent.
   - `00-preflight.sh` — connectivity/sudo checks
-  - `01-pacman-packages.sh` — multilib, snapper bootstrap (so everything after is snapshot-protected), `base.txt` + active profiles via pacman, then Flatpak
-  - `02-build-from-source.sh` — Quickshell (rebuilt when its pin or Qt changes), grimblast, xpadneo, then each active profile's `scripts/lib/builds/<profile>.sh` (security: Burp, Metasploit). All at their `sources.txt` pins.
+  - `01-pacman-packages.sh` — multilib, mirrors via reflector (weekly timer), snapper bootstrap (so everything after is snapshot-protected), `base.txt` + active profiles via pacman, then Flatpak
+  - `02-build-from-source.sh` — Quickshell (rebuilt when its pin, Qt or cpptrace changes), grimblast, xpadneo, then each active profile's `scripts/lib/builds/<profile>.sh` (security: Burp, Metasploit). All at their `sources.txt` pins.
   - `03-nix-install.sh` — Determinate Systems installer, flakes/devShells only (never used for system/DE management); upgrades only when a new release is out
   - `04-fonts.sh` — Departure Mono
   - `05-dotfiles-copy.sh` — whole config directories (git-tracked files only), zsh as login shell, pinned oh-my-zsh + powerlevel10k, rice activation + theme generation, prunes files the repo no longer ships

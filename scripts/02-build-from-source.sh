@@ -14,16 +14,43 @@ QS_BUILD_MARKER="$QS_SRC_DIR/.last-built-commit"
 QS_PIN="$(source_get quickshell pin)"
 # Quickshell builds against Qt's private API, so a Qt update can break the
 # installed binary even at the same pin: rebuild when either changes.
-QS_BUILD_ID="$QS_PIN qt6-base=$(pacman -Q qt6-base | cut -d' ' -f2)"
+# It links pacman's cpptrace (base.txt) the same way, so that counts too.
+QS_BUILD_ID="$QS_PIN qt6-base=$(pacman -Q qt6-base | cut -d' ' -f2) cpptrace=$(pacman -Q cpptrace | cut -d' ' -f2)"
 if [[ "$(cat "$QS_BUILD_MARKER" 2>/dev/null)" != "$QS_BUILD_ID" ]]; then
     source_checkout quickshell "$QS_SRC_DIR"
     log "Building QuickShell @ ${QS_PIN:0:12}..."
     cd "$QS_SRC_DIR"
+    # Older builds used -DVENDOR_CPPTRACE=ON, which fetched cpptrace (plus
+    # libdwarf and zstd) and installed their headers, static libs and cmake
+    # files into /usr/local next to Quickshell. Those shadow pacman's copies
+    # for find_package, so remove them using the previous install manifest:
+    # Quickshell itself puts only these four files under /usr/local.
+    if [[ -f build/install_manifest.txt ]]; then
+        mapfile -t vendored < <(grep '^/usr/local/' build/install_manifest.txt \
+            | grep -vxE '/usr/local/(bin/quickshell|share/applications/org\.quickshell\.desktop|share/icons/hicolor/scalable/apps/org\.quickshell\.svg)' || true)
+        if (( ${#vendored[@]} )); then
+            log "Removing ${#vendored[@]} vendored cpptrace/libdwarf/zstd files from /usr/local..."
+            sudo rm -f "${vendored[@]}"
+            # Empty parent dirs, stopping at the top-level ones pacman's
+            # filesystem package owns (/usr/local/lib etc.).
+            for f in "${vendored[@]}"; do
+                d="$(dirname "$f")"
+                while [[ "$d" == /usr/local/*/* ]] && sudo rmdir "$d" 2>/dev/null; do
+                    d="$(dirname "$d")"
+                done
+            done
+        fi
+    fi
+    # Fresh configure: a cached VENDOR_CPPTRACE or _deps tree from an old
+    # build dir would otherwise carry over.
+    rm -rf build
+    # System cpptrace: Quickshell's configure step test-runs it and fails
+    # loudly if it lacks libunwind (Arch's links it), leaving the old binary.
     cmake -B build -GNinja \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/usr/local \
         -DINSTALL_QMLDIR=/usr/lib/qt6/qml \
-        -DVENDOR_CPPTRACE=ON
+        -DVENDOR_CPPTRACE=OFF
     cmake --build build
     sudo cmake --install build
     echo "$QS_BUILD_ID" > "$QS_BUILD_MARKER"
@@ -43,13 +70,22 @@ XPADNEO_SRC_DIR="$HOME/.local/src/xpadneo"
 XPADNEO_BUILD_MARKER="$XPADNEO_SRC_DIR/.last-built-commit"
 XPADNEO_PIN="$(source_get xpadneo pin)"
 # capture first: grep -q on a pipe under pipefail, see 04-fonts.sh
-dkms_modules="$(sudo dkms status)"
-if grep -q '^hid-xpadneo' <<<"$dkms_modules" && [[ "$(cat "$XPADNEO_BUILD_MARKER" 2>/dev/null)" == "$XPADNEO_PIN" ]]; then
+# Every registration, as "<module>/<version>" (first field of dkms status).
+# Older installs left some under mangled names like
+# hid-xpadneo-v0.11-pre-63/g3acca9f, which uninstall.sh doesn't know about
+# and which then fail to build on every new kernel.
+mapfile -t xpadneo_regs < <(sudo dkms status | grep '^hid-xpadneo' | cut -d, -f1 | sort -u || true)
+if (( ${#xpadneo_regs[@]} == 1 )) && [[ "$(cat "$XPADNEO_BUILD_MARKER" 2>/dev/null)" == "$XPADNEO_PIN" ]]; then
     log "xpadneo DKMS module already at pinned ${XPADNEO_PIN:0:12}."
 else
-    if grep -q '^hid-xpadneo' <<<"$dkms_modules"; then
-        log "Removing old xpadneo DKMS module before installing ${XPADNEO_PIN:0:12}..."
-        (cd "$XPADNEO_SRC_DIR" && sudo ./uninstall.sh) || err "xpadneo uninstall.sh failed or not present; attempting install over existing module."
+    if (( ${#xpadneo_regs[@]} )); then
+        log "Removing ${#xpadneo_regs[@]} old xpadneo DKMS registration(s) before installing ${XPADNEO_PIN:0:12}..."
+        (cd "$XPADNEO_SRC_DIR" && sudo ./uninstall.sh) || err "xpadneo uninstall.sh failed or not present; removing registrations directly."
+        mapfile -t xpadneo_regs < <(sudo dkms status | grep '^hid-xpadneo' | cut -d, -f1 | sort -u || true)
+        for reg in "${xpadneo_regs[@]}"; do
+            log "  dkms remove $reg"
+            sudo dkms remove "$reg" --all
+        done
     fi
     source_checkout xpadneo "$XPADNEO_SRC_DIR" --with-tags
     log "Installing xpadneo (Xbox controller DKMS driver, AUR-only otherwise) via its own install script..."

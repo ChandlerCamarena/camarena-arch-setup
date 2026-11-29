@@ -22,6 +22,37 @@ else
     log "multilib already enabled, skipping."
 fi
 
+# --- mirrors: reflector, weekly timer plus a run now if the list is stale ---
+# Without this a machine keeps whatever mirrorlist it was installed with, and
+# one stalled mirror (fastly) times out the whole install below. --sort score
+# ranks from archlinux.org's mirror status data; --sort rate would download
+# from each mirror and itself times out on slow Wi-Fi.
+REFLECTOR_CONF=/etc/xdg/reflector/reflector.conf
+REFLECTOR_WANT='# camarena-arch-setup (scripts/01-pacman-packages.sh)
+--save /etc/pacman.d/mirrorlist
+--country US
+--protocol https
+--age 12
+--score 10
+--sort score'
+log "Configuring pacman mirrors (reflector)..."
+sudo pacman -Sy --needed --noconfirm reflector
+if [[ "$(cat "$REFLECTOR_CONF" 2>/dev/null)" != "$REFLECTOR_WANT" ]]; then
+    printf '%s\n' "$REFLECTOR_WANT" | sudo tee "$REFLECTOR_CONF" >/dev/null
+    reflector_force=force
+fi
+sudo systemctl enable reflector.timer
+if [[ "${reflector_force:-}" == force ]] \
+   || ! grep -q '^# With: *reflector' /etc/pacman.d/mirrorlist \
+   || [[ -z "$(find /etc/pacman.d/mirrorlist -mtime -7)" ]]; then
+    log "Refreshing /etc/pacman.d/mirrorlist..."
+    # A failed refresh leaves the old list in place, which still works.
+    sudo systemctl start reflector.service || err "reflector failed; keeping the existing mirrorlist."
+else
+    log "Mirrorlist refreshed by reflector within the last week, skipping."
+fi
+# --- end mirrors ---
+
 # --- snapper bootstrap: minimal install, configs, hooks, baseline snapshot ---
 # Runs before the base+profiles install below so the rest of the pacman
 # section (and every later stage) is under snapshot protection.
@@ -71,6 +102,20 @@ done
 log "Updating package databases..."
 sudo pacman -Sy
 mapfile -t pacman_packages < <(grep -vE '^\s*#|^\s*$' "$PACMAN_PKGLIST_TMP" | sort -u)
+# Packages the lists replace with one that conflicts with them. pacman
+# offers to remove the old one but defaults to N, which --noconfirm takes,
+# aborting the whole transaction. -Rdd because other packages depend on
+# the old name; the replacement provides it in the same run.
+PKG_REPLACEMENTS=(rust:rustup)
+for pair in "${PKG_REPLACEMENTS[@]}"; do
+    old_pkg="${pair%%:*}" new_pkg="${pair##*:}"
+    # here-string, not a pipe: grep -q under pipefail, see 04-fonts.sh
+    if grep -qx "$new_pkg" <<<"$(printf '%s\n' "${pacman_packages[@]}")" \
+       && [[ "$(pacman -Qq "$old_pkg" 2>/dev/null)" == "$old_pkg" ]]; then
+        log "Replacing $old_pkg with $new_pkg..."
+        sudo pacman -Rdd --noconfirm "$old_pkg"
+    fi
+done
 log "Installing ${#pacman_packages[@]} packages..."
 sudo pacman -S --needed --noconfirm "${pacman_packages[@]}"
 section_done "PACMAN"
