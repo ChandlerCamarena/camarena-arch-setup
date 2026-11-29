@@ -262,7 +262,10 @@ if [[ -d "$HOME/.cargo/bin" ]]; then
     ls -1 "$HOME/.cargo/bin" | sed 's/^/    /'
 fi
 if command_exists npm; then
-    npm_globals="$(npm ls -g --depth=0 --parseable 2>/dev/null | tail -n +2 | xargs -r -n1 basename)"
+    # npm ls -g also lists pacman's own node packages (npm, pyright,
+    # bash-language-server, ...) since they live in the same prefix; skip those
+    npm_globals="$(npm ls -g --depth=0 --parseable 2>/dev/null | tail -n +2 \
+        | while read -r d; do pacman -Qoq "$d" &>/dev/null || basename "$d"; done)"
     if [[ -n "$npm_globals" ]]; then
         echo "  npm -g:"
         sed 's/^/    /' <<<"$npm_globals"
