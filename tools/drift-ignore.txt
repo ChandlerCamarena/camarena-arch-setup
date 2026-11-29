@@ -32,6 +32,14 @@ htop
 user-dirs.dirs
 user-dirs.locale
 
+# Generated or rewritten by apps (yazi/theme.toml comes from generate-yazi.sh;
+# xfce4/xfconf is Thunar's own settings store)
+yazi
+xfce4
+
+# Other projects
+job-pipeline
+
 # Toolchains
 go
 nix

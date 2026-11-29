@@ -23,6 +23,8 @@ DOTFILE_DIRS=(
     "rices|$HOME/.config/rices"
     "environment.d|$HOME/.config/environment.d"
     "ssh/config.d|$HOME/.ssh/config.d"
+    "wireplumber|$HOME/.config/wireplumber"
+    "xdg-desktop-portal|$HOME/.config/xdg-desktop-portal"
 )
 
 # Single files.
@@ -65,6 +67,10 @@ DRIFT_RUNTIME=(
     "$HOME/.config/rices/.active"
     "$HOME/.config/gtk-3.0/bookmarks"
     "$HOME/.config/rgb/venv/*"
+    "$HOME/.config/rgb/active"
+    # Owned by the job-pipeline project, not this repo
+    "$HOME/.config/systemd/user/llama-server.service"
+    "$HOME/.config/systemd/user/job-pipeline-*"
     "*/__pycache__/*"
 )
 
