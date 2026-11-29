@@ -84,7 +84,7 @@ log "Provisioning Vivaldi config..."
 VIVALDI_PROFILE_DIR="$HOME/.config/vivaldi/Default"
 
 if [[ -f "$VIVALDI_PROFILE_DIR/Preferences" ]]; then
-    log "Live Vivaldi profile already exists at $VIVALDI_PROFILE_DIR, skipping seed (would clobber cookies/sessions/history)."
+    log "Live Vivaldi profile already exists at $VIVALDI_PROFILE_DIR, skipping seed (would clobber cookies/sessions/history). To apply the tracked settings to it: tools/apply-vivaldi-prefs.sh (Vivaldi closed)."
 else
     if [[ -f "$CONFIG_SRC/vivaldi/Preferences" ]]; then
         log "No existing Vivaldi profile found, seeding tracked Preferences..."
