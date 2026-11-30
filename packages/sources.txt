@@ -16,7 +16,7 @@
 # metasploit     - security profile (scripts/lib/builds/security.sh)
 quickshell       git      https://github.com/quickshell-mirror/quickshell.git     master  9b0f339b19057f4731bf3b48293307d7ef241671
 contrib          git      https://github.com/hyprwm/contrib.git                   main    a54daf843dcdf6f5ff86996ab011de6e86a1bd7c
-xpadneo          git      https://github.com/atar-axis/xpadneo.git                master  56b538d951300bf804f6631738603c5eb14c04f0
-ohmyzsh          git      https://github.com/ohmyzsh/ohmyzsh.git                  master  e0fb74a8e229d63ad74f27f15dec8d93f2b64fee
+xpadneo          git      https://github.com/atar-axis/xpadneo.git                master  75158dd141051af1fc7c74795a2f1b6dbcc07a59
+ohmyzsh          git      https://github.com/ohmyzsh/ohmyzsh.git                  master  f8277e5043302a15094bedffcaca48e497fbcbac
 powerlevel10k    git      https://github.com/romkatv/powerlevel10k.git            master  50a35cc8d9f1488d18fb8aea6cddcfc31189cc9f
-metasploit       git      https://github.com/rapid7/metasploit-framework.git      master  79f711367116cd10ed58f7b5d388cf3399044ebc
+metasploit       git      https://github.com/rapid7/metasploit-framework.git      master  15bef6ffba25a7cecf709b416c3c3a1896bc4aff
