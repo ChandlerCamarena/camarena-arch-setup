@@ -1,0 +1,325 @@
+/* Generated from theme.json via generate-gtk.sh. Do not edit directly.
+   Winter rice (Frost Blue): pale ice surfaces, navy text, ice blue accents, on Adwaita light. */
+
+@define-color bg_base     #{{bg_dark}};
+@define-color bg_window   #{{bg}};
+@define-color bg_surface  #{{bg_surface}};
+@define-color bg_float    #{{bg_float}};
+@define-color accent      #{{coral}};
+@define-color accent_soft #{{coral_dim}};
+@define-color steel       #{{purple}};
+@define-color teal        #{{cyan}};
+@define-color error_c     #{{error}};
+@define-color warning_c   #{{warning}};
+@define-color fg          #{{fg}};
+@define-color fg_dim      #{{fg_dim}};
+@define-color fg_subtle   #{{fg_subtle}};
+@define-color frost_line  #{{purple_dim}};
+
+/* Names Adwaita and many apps read directly */
+@define-color theme_bg_color            @bg_window;
+@define-color theme_fg_color            @fg;
+@define-color theme_base_color          @bg_base;
+@define-color theme_text_color          @fg;
+@define-color theme_selected_bg_color   @accent;
+@define-color theme_selected_fg_color   @bg_base;
+@define-color insensitive_fg_color      @fg_subtle;
+@define-color borders                   alpha(@frost_line, 0.6);
+@define-color unfocused_borders         alpha(@frost_line, 0.4);
+@define-color accent_color              @accent;
+@define-color accent_bg_color           @accent;
+@define-color window_bg_color           @bg_window;
+@define-color window_fg_color           @fg;
+@define-color view_bg_color             @bg_base;
+@define-color headerbar_bg_color        @bg_window;
+
+* {
+  font-family: "{{font_ui_family}}";
+  outline-color: alpha(@accent, 0.5);
+}
+
+/* ---------- Window ---------- */
+window, .background {
+  background-color: @bg_window;
+  color: @fg;
+}
+
+headerbar, .titlebar {
+  background: @bg_window;
+  color: @fg;
+  border-bottom: 1px solid alpha(@frost_line, 0.5);
+  box-shadow: none;
+  min-height: 42px;
+}
+
+headerbar:backdrop { background: @bg_window; }
+
+/* ---------- Buttons ---------- */
+button {
+  background: @bg_surface;
+  color: @fg;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  padding: 5px 10px;
+  min-height: 24px;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+button:hover {
+  background: alpha(@accent_soft, 0.55);
+  color: @fg;
+}
+
+button:active, button:checked {
+  background: @accent;
+  color: @bg_base;
+}
+
+button:disabled {
+  background: alpha(@bg_surface, 0.5);
+  color: @fg_subtle;
+}
+
+button.flat {
+  background: transparent;
+}
+button.flat:hover { background: alpha(@accent_soft, 0.45); }
+
+button.suggested-action {
+  background: @accent;
+  color: @bg_base;
+}
+button.suggested-action:hover { background: shade(@accent, 1.08); }
+
+button.destructive-action {
+  background: @error_c;
+  color: @bg_base;
+}
+
+/* ---------- Entries and text ---------- */
+entry, spinbutton:not(.vertical) {
+  background: @bg_base;
+  color: @fg;
+  border: 1px solid alpha(@frost_line, 0.7);
+  border-radius: 10px;
+  box-shadow: none;
+  padding: 6px 10px;
+  min-height: 24px;
+}
+
+entry:focus, spinbutton:focus {
+  border-color: @accent;
+  box-shadow: 0 0 0 2px alpha(@accent, 0.22);
+}
+
+entry selection, textview text selection, label selection {
+  background-color: alpha(@accent, 0.25);
+  color: @fg;
+}
+
+textview, textview text {
+  background-color: @bg_base;
+  color: @fg;
+}
+
+/* ---------- Lists, trees, views ---------- */
+.view, treeview.view, iconview {
+  background-color: @bg_base;
+  color: @fg;
+}
+
+treeview.view:selected, .view:selected,
+list row:selected, iconview:selected {
+  background-color: alpha(@accent, 0.18);
+  color: @fg;
+}
+
+treeview.view:hover { background-color: alpha(@accent_soft, 0.25); }
+
+treeview.view header button {
+  background: @bg_window;
+  color: @fg_dim;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid alpha(@frost_line, 0.5);
+}
+
+list, listbox {
+  background-color: @bg_base;
+}
+
+list row:hover { background-color: alpha(@accent_soft, 0.25); }
+
+scrolledwindow, frame > border, .frame {
+  border-color: alpha(@frost_line, 0.5);
+  border-radius: 12px;
+}
+
+/* ---------- Sidebar (Thunar places pane) ---------- */
+.sidebar, .sidebar .view {
+  background-color: @bg_float;
+  color: @fg;
+  border: none;
+}
+
+.sidebar .view:selected {
+  background-color: alpha(@accent, 0.18);
+  color: @fg;
+}
+
+.standard-view, .standard-view .view {
+  background-color: @bg_base;
+}
+
+/* ---------- Notebook tabs ---------- */
+notebook > header {
+  background: @bg_window;
+  border: none;
+}
+
+notebook > header tab {
+  border-radius: 10px;
+  margin: 4px 2px;
+  padding: 4px 12px;
+  color: @fg_dim;
+  box-shadow: none;
+}
+
+notebook > header tab:checked {
+  background: @bg_surface;
+  color: @fg;
+}
+
+notebook > stack:not(:only-child) {
+  background-color: @bg_base;
+}
+
+/* ---------- Menus and popovers ---------- */
+menu, .menu, .context-menu {
+  background-color: @bg_base;
+  color: @fg;
+  border: 1px solid alpha(@frost_line, 0.6);
+  border-radius: 12px;
+  padding: 6px;
+}
+
+menu menuitem {
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: @fg;
+}
+
+menu menuitem:hover {
+  background-color: alpha(@accent_soft, 0.5);
+  color: @fg;
+}
+
+menu separator, separator {
+  background-color: alpha(@frost_line, 0.5);
+  min-height: 1px;
+}
+
+popover, popover.background {
+  background-color: @bg_base;
+  border: 1px solid alpha(@frost_line, 0.6);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px alpha(@steel, 0.18);
+}
+
+menubar {
+  background: @bg_window;
+  border-bottom: 1px solid alpha(@frost_line, 0.4);
+}
+menubar > menuitem:hover {
+  background: alpha(@accent_soft, 0.5);
+  border-radius: 8px;
+}
+
+tooltip, tooltip.background {
+  background-color: @fg;
+  color: @bg_base;
+  border-radius: 8px;
+}
+tooltip * { color: @bg_base; }
+
+/* ---------- Toolbar, statusbar ---------- */
+toolbar {
+  background: @bg_window;
+  border: none;
+}
+
+statusbar {
+  background: @bg_window;
+  color: @fg_dim;
+  border-top: 1px solid alpha(@frost_line, 0.4);
+}
+
+/* ---------- Toggles, checks, sliders ---------- */
+switch {
+  background: @bg_surface;
+  border: none;
+  border-radius: 14px;
+}
+switch:checked { background: @accent; }
+switch slider {
+  background: @bg_base;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px alpha(@steel, 0.35);
+}
+
+check, radio {
+  background: @bg_base;
+  border: 1px solid alpha(@frost_line, 0.9);
+  color: @bg_base;
+}
+check { border-radius: 5px; }
+check:checked, radio:checked {
+  background: @accent;
+  border-color: @accent;
+}
+
+scale trough, progressbar trough {
+  background: @bg_surface;
+  border: none;
+  border-radius: 6px;
+}
+scale highlight, progressbar progress {
+  background: @accent;
+  border: none;
+  border-radius: 6px;
+}
+scale slider {
+  background: @bg_base;
+  border: 1px solid alpha(@frost_line, 0.9);
+  border-radius: 50%;
+}
+
+/* ---------- Scrollbars ---------- */
+scrollbar {
+  background: transparent;
+  border: none;
+}
+scrollbar slider {
+  background-color: alpha(@fg_subtle, 0.55);
+  border: none;
+  border-radius: 8px;
+  min-width: 6px;
+  min-height: 6px;
+}
+scrollbar slider:hover { background-color: @steel; }
+scrollbar slider:active { background-color: @accent; }
+
+/* ---------- Combo boxes ---------- */
+combobox button.combo {
+  background: @bg_surface;
+  border-radius: 10px;
+}
+
+/* ---------- Links and status colors ---------- */
+*:link { color: @accent; }
+.error { color: @error_c; }
+.warning { color: @warning_c; }

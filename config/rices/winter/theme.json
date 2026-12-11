@@ -1,0 +1,86 @@
+{
+  "mode": "light",
+  "colors": {
+    "bg": "c7d9e5",
+    "bg_dark": "d3e2ec",
+    "bg_surface": "b4cad9",
+    "bg_float": "bacfde",
+    "border_inactive": "9fb7c8cc",
+    "coral": "1d6fae",
+    "coral_dim": "8dbfe0",
+    "purple": "336e85",
+    "purple_dim": "94b2c4",
+    "cyan": "1a7489",
+    "cyan_dim": "92c8d6",
+    "error": "a83545",
+    "warning": "85590f",
+    "fg": "1c2b3a",
+    "fg_dim": "3c5366",
+    "fg_subtle": "5f7689",
+    "shadow": "1c2b3a40"
+  },
+  "ansi": {
+    "background": "c7d9e5",
+    "foreground": "1c2b3a",
+    "cursor": "1d6fae",
+    "selection_background": "9ec6e3",
+    "selection_foreground": "1c2b3a",
+    "color0": "1c2b3a",
+    "color8": "5f7689",
+    "color1": "a83545",
+    "color9": "bf4a5a",
+    "color2": "2a7560",
+    "color10": "348a72",
+    "color3": "85590f",
+    "color11": "9a6c1e",
+    "color4": "1d6fae",
+    "color12": "2f82c0",
+    "color5": "6e4f96",
+    "color13": "8263ab",
+    "color6": "1a7489",
+    "color14": "23879e",
+    "color7": "3c5366",
+    "color15": "2c3e4f"
+  },
+  "bevel": {
+    "raised_light": "d3e2ec",
+    "raised_dark": "9fb7c8",
+    "sunken_light": "9fb7c8",
+    "sunken_dark": "d3e2ec",
+    "width": 0
+  },
+  "panel": {
+    "style": "soft",
+    "radius": 16,
+    "radius_small": 10,
+    "fill_opacity": 0.9,
+    "sunken_opacity": 0.75,
+    "border_color": "e4eef5",
+    "border_opacity": 0.6,
+    "border_width": 1
+  },
+  "layout": {
+    "border_size": 2,
+    "rounding": 6,
+    "gaps_in": 2,
+    "gaps_out": 2
+  },
+  "hypr": {
+    "gaps_in": 2,
+    "gaps_out": 2,
+    "border_size": 2,
+    "rounding": 12,
+    "inactive_opacity": 0.92,
+    "shadow_range": 18,
+    "shadow_render_power": 3,
+    "blur_size": 6,
+    "blur_passes": 3
+  },
+  "font": {
+    "family": "GeistMono Nerd Font",
+    "ui_family": "Adwaita Sans",
+    "icon_family": "Symbols Nerd Font",
+    "size_base": 14
+  },
+  "terminal_opacity": 0.50
+}

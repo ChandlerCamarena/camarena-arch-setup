@@ -1,0 +1,40 @@
+/* Generated from theme.json via generate-gtk.sh. Do not edit directly.
+   Winter (Frost Blue) palette for libadwaita apps (Pinta, Zenity), which
+   ignore GTK themes and only read ~/.config/gtk-4.0/gtk.css. */
+:root {
+  --window-bg-color: #{{bg}};
+  --window-fg-color: #{{fg}};
+  --view-bg-color: #{{bg_dark}};
+  --view-fg-color: #{{fg}};
+  --headerbar-bg-color: #{{bg}};
+  --headerbar-fg-color: #{{fg}};
+  --headerbar-backdrop-color: #{{bg}};
+  --sidebar-bg-color: #{{bg_float}};
+  --sidebar-fg-color: #{{fg}};
+  --secondary-sidebar-bg-color: #{{bg_float}};
+  --card-bg-color: #{{bg_dark}};
+  --card-fg-color: #{{fg}};
+  --popover-bg-color: #{{bg_dark}};
+  --popover-fg-color: #{{fg}};
+  --dialog-bg-color: #{{bg}};
+  --dialog-fg-color: #{{fg}};
+  --accent-bg-color: #{{coral}};
+  --accent-fg-color: #{{bg_dark}};
+  --accent-color: #{{coral}};
+  --destructive-bg-color: #{{error}};
+  --warning-bg-color: #{{warning}};
+}
+
+/* Older libadwaita and plain GTK4 named colors */
+@define-color window_bg_color #{{bg}};
+@define-color window_fg_color #{{fg}};
+@define-color view_bg_color #{{bg_dark}};
+@define-color view_fg_color #{{fg}};
+@define-color headerbar_bg_color #{{bg}};
+@define-color headerbar_fg_color #{{fg}};
+@define-color card_bg_color #{{bg_dark}};
+@define-color popover_bg_color #{{bg_dark}};
+@define-color dialog_bg_color #{{bg}};
+@define-color accent_bg_color #{{coral}};
+@define-color accent_fg_color #{{bg_dark}};
+@define-color accent_color #{{coral}};

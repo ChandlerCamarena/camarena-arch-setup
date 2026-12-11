@@ -1,0 +1,101 @@
+# Winter rice (Frost Blue) hyprlock template. Rendered by
+# hypr/scripts/generation/generate-hyprlock.sh (rice override).
+# Same token layout as the shared template, plus a frosted card.
+general {
+  hide_cursor = true
+}
+
+animations {
+  enabled = true
+}
+
+background {
+  monitor =
+  path    = ~/.config/hypr/wallpapers/wallpaper.png
+  blur_passes = 3
+  blur_size   = 6
+  brightness  = 1.05
+  contrast    = 0.95
+  vibrancy    = 0.15
+}
+
+# Frosted card behind the clock and input
+shape {
+  monitor  =
+  size     = 400, 440
+  color    = rgba(199, 217, 229, 0.70)
+  rounding = 28
+  border_size  = 1
+  border_color = rgba(228, 238, 245, 0.70)
+  shadow_passes = 2
+  shadow_size   = 12
+  shadow_color  = rgba(28, 43, 58, 0.30)
+  position = __CENTER_X__, -5
+  halign   = center
+  valign   = center
+}
+# Clock
+label {
+  monitor     =
+  text        = $TIME
+  font_size   = 64
+  font_family = Adwaita Sans
+  color       = rgba(28, 43, 58, 0.92)
+  position    = __CENTER_X__, __CLOCK_Y__
+  halign      = center
+  valign      = center
+}
+# Date
+label {
+  monitor     =
+  text        = cmd[update:1000] date +"%A, %B %d"
+  font_size   = 16
+  font_family = Adwaita Sans
+  color       = rgba(60, 83, 102, 0.92)
+  position    = __CENTER_X__, __DATE_Y__
+  halign      = center
+  valign      = center
+}
+# Password box
+input-field {
+  monitor  =
+  size     = 260, 44
+  position = __CENTER_X__, __INPUT_Y__
+  halign   = center
+  valign   = center
+  outline_thickness = 2
+  rounding          = 22
+  dots_size     = 0.24
+  dots_spacing  = 0.40
+  dots_center   = true
+  fade_on_empty = true
+  hide_input    = true
+  placeholder_text = <span foreground="##5f7689">password</span>
+  inner_color  = rgba(211, 226, 236, 0.90)
+  outer_color  = rgba(29, 111, 174, 0.90)
+  font_color   = rgba(28, 43, 58, 0.95)
+  check_color  = rgba(26, 116, 137, 0.90)
+  fail_color   = rgba(168, 53, 69, 0.90)
+}
+# Wrong password
+label {
+  monitor     =
+  text        = $FAIL
+  font_size   = 11
+  font_family = Adwaita Sans
+  color       = rgba(168, 53, 69, 0.90)
+  position    = __CENTER_X__, __FAIL_Y__
+  halign      = center
+  valign      = center
+}
+# Footer: user@host
+label {
+  monitor     =
+  text        = cmd[update:2000] echo "$(whoami)@$(uname -n)"
+  font_size   = 10
+  font_family = GeistMono Nerd Font
+  color       = rgba(60, 83, 102, 0.85)
+  position    = __CENTER_X__, __FOOTER_Y__
+  halign      = center
+  valign      = center
+}
