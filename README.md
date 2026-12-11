@@ -8,7 +8,7 @@ Automates full reproduction of a Hyprland + Quickshell desktop, from a bare Arch
 
 - **WM**: Hyprland (official package), configured in Lua (`hyprland.lua`, `hl.*` API) rather than the older keyword-file config
 - **Shell**: Quickshell (QML), built from source — dashboard, taskbar, notifications, OSDs, rice switching
-- **Session**: UWSM for systemd-managed session lifecycle, SDDM for login (custom retrowave QML theme, reads `theme.json` live)
+- **Session**: UWSM for systemd-managed session lifecycle, SDDM for login (custom QML theme that follows the active rice, see Rice switching)
 - **GPU**: NVIDIA (`nvidia-open`), PRIME hybrid graphics on the laptop target
 - **Filesystem**: btrfs on both root drives, `@`/`@home`/`@log`/`@pkg`/`@snapshots` subvolume layout, snapper-managed, systemd-boot
 - **Terminal/editor**: Kitty, Neovim (see Editor below)
@@ -215,9 +215,9 @@ Neovim with lazy.nvim (plugins pinned in `config/nvim/lazy-lock.json`) and nativ
 
 ## Theme
 
-Everything visual — Hyprland borders/gaps, Quickshell panels, Yazi, Kitty, Neovim, GTK apps, Vivaldi (UI, theme and a Dark Reader file), Rofi (`generate-rofi.sh` → `retrowave.rasi`, plus the clipboard picker), RGB (`rgb theme`), and the SDDM login screen — reads from a single source of truth: the active rice's `theme.json` (default: `config/rices/retrowave/theme.json`). Each consumer has a thin generator/loader that reads this file and produces its native config format.
+Everything visual — Hyprland borders/gaps, Quickshell panels, Yazi, Kitty (colors and font), Neovim, GTK3 and GTK4 apps (a generated `Rice-<name>` theme, plus a palette for libadwaita apps), Vivaldi (UI, theme and a Dark Reader file), Rofi (`generate-rofi.sh` → `retrowave.rasi` and `fonts.rasi`, plus the clipboard picker), RGB (`rgb theme`), the lock screen and the SDDM login screen — reads from a single source of truth: the active rice's `theme.json` (default: `config/rices/retrowave/theme.json`). Each consumer has a thin generator/loader that reads this file and produces its native config format.
 
-### Palette
+### Palette (retrowave)
 
 | Name         | Hex       | Role                         |
 | ------------ | --------- | ----------------------------- |
@@ -236,15 +236,21 @@ Everything visual — Hyprland borders/gaps, Quickshell panels, Yazi, Kitty, Neo
 
 Layout: flat, square, unrounded panels (`rounding: 0`), two-tone raised/sunken bevel borders instead of drop shadows or blur. Font: Departure Mono throughout, `Symbols Nerd Font` for icon glyphs.
 
+Other rices change all of this through `theme.json`. `winter` is light (Frost Blue): pale ice surfaces, navy text, ice blue accents, rounded translucent Quickshell panels, Geist Mono and Adwaita Sans.
+
 ### RGB
 
 Declarative OpenRGB profiles (`off`, `purple`, `theme`) driven by `rgb [toggle|off|purple|theme|apply]`, re-applied on login by `openrgb.service`. See **[docs/rgb.md](docs/rgb.md)**.
 
 ### Rice switching
 
-Multiple visual profiles under `~/.config/rices/<name>/` (repo: `config/rices/`), each with `theme.json` + `wallpaper.png` and an optional `apply.sh`. `~/.config/hypr/theme.json` and `~/.config/hypr/wallpapers/wallpaper.png` are symlinks into the active rice. Switching repoints them, regenerates every derived config, then reloads Hyprland, restarts hyprpaper, and pushes the change to Quickshell, Kitty and RGB. Pick one with `Super + Delete` or `~/.config/rices/scripts/switch.sh <name>`. The active rice is kept in `~/.config/rices/.active` and survives `update.sh`. See `config/rices/scripts/switch.sh` for the authoritative sequencing.
+Multiple visual profiles under `~/.config/rices/<name>/` (repo: `config/rices/`). Pick one with `Super + Delete` (J/K or arrows, Enter, Esc) or `~/.config/rices/scripts/switch.sh <name>`. The choice is stored in files (`~/.config/rices/.active` and symlinks), so it stays across reboots and `update.sh` until you pick another.
 
-To add a rice: copy `config/rices/retrowave/` to `config/rices/<name>/`, change the palette and wallpaper, run `update.sh`.
+Each rice holds `theme.json` and `wallpaper.png`, plus optional `apply.sh` (settings that are not files, such as the gsettings color scheme), `templates/` (its own GTK, libadwaita, hyprlock or Vivaldi template in place of the shared one) and `config/` (its own config files, symlinked into `~/.config` on a switch; GTK's `settings.ini` lives here). Shared settings such as keybinds stay in their usual place, so a fix applies to every rice. The layout and the optional `theme.json` keys are documented in **[config/rices/README.md](config/rices/README.md)**, and `verify-repo.sh` checks every rice before a commit.
+
+A switch swaps the rice's `config/` links, repoints `~/.config/hypr/theme.json` and `~/.config/hypr/wallpapers/wallpaper.png`, regenerates every derived config, then reloads Hyprland, hyprpaper, Quickshell, Kitty and RGB. Open GTK apps restyle in place: the switch changes the gsettings GTK theme to the freshly built `Rice-<name>`. The login screen follows without sudo: its root-owned theme links `theme.conf` and `wallpaper.png` from `/var/lib/rice-sddm` (created once by `06-services.sh`), which `rices/scripts/sddm-sync.sh` rewrites on every switch. See `config/rices/scripts/switch.sh` for the authoritative sequencing.
+
+To add a rice: copy `config/rices/winter/` (or `retrowave/`) to `config/rices/<name>/`, change the palette and wallpaper, run `update.sh`.
 
 ## Snapshots, rollback, backups
 

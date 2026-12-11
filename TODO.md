@@ -12,7 +12,6 @@ Tick items off here (or delete them) in the same commit that does them.
 
 ## Features
 
-- [ ] **Second rice.** Switching works but there's only retrowave: copy `config/rices/retrowave/`, change palette + wallpaper.
 - [ ] **Pin Burp Suite and the Nix installer** in `packages/sources.txt`; both still download "latest" at install time, the last unpinned installs.
 - [ ] **Neovim plugins in the bump pipeline.** `config/nvim/lazy-lock.json` is pinned but never bumped; add a `Lazy update` + VM test step to `tools/bump-sources.sh`.
 - [ ] **Per-host Hyprland settings.** Let `hosts/` carry more than `skip=`: a per-host Lua overlay (monitors, env) loaded by `hyprland.lua`, starting with the laptop's 4K panel.
@@ -30,7 +29,7 @@ Tick items off here (or delete them) in the same commit that does them.
 
 ## Polish
 
-- [ ] `vivaldi-rice.sh`: `is_running` matches any `vivaldi-bin`, so a running Vivaldi Snapshot blocks applying to Stable; `launch` swallows apply errors silently; `render-template.sh` can't handle multi-line values; the blanket `#browser *` border-radius rule will look wrong on a rounded rice.
+- [ ] `vivaldi-rice.sh`: `is_running` matches any `vivaldi-bin`, so a running Vivaldi Snapshot blocks applying to Stable; `launch` swallows apply errors silently; `render-template.sh` can't handle multi-line values; the blanket `#browser *` border-radius rule will look wrong on a rounded rice (winter keeps `layout.rounding` at 6 to stay sane; the real fix is scoping the rule).
 - [ ] Dark Reader import is manual after every switch (extension storage has no external write path). Real fix is a file-driven replacement; cheap fix is rendering a copy into `~/Downloads`.
 
 - [ ] `config/hypr/modules/monitors.lua` still writes a debug log to `/tmp/monitor-scale-debug.log` on every monitor event; remove it or gate it behind a flag.
