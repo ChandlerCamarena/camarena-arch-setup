@@ -2,7 +2,9 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TEMPLATE="$SCRIPT_DIR/../../hyprlock.conf.template"
+# The active rice's templates/hyprlock.conf.template wins over the shared one.
+source "$HOME/.config/rices/scripts/lib.sh"
+TEMPLATE="$(rice_template hyprlock.conf.template "$SCRIPT_DIR/../../hyprlock.conf.template")"
 OUT="$HOME/.config/hypr/hyprlock.conf"
 
 # --------------------------------------------------------------

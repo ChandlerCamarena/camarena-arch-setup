@@ -17,7 +17,7 @@ DOTFILE_DIRS=(
     "rofi|$HOME/.config/rofi"
     "Thunar|$HOME/.config/Thunar"
     "gtk-3.0|$HOME/.config/gtk-3.0"
-    "gtk-4.0|$HOME/.config/gtk-4.0"
+    # gtk-4.0 and gtk-3.0/settings.ini are per rice: rices/<name>/config/
     "git|$HOME/.config/git"
     "zsh|$HOME/.config/zsh"
     "rices|$HOME/.config/rices"
@@ -65,6 +65,7 @@ DRIFT_RUNTIME=(
     "$HOME/.config/zsh/.zsh_history"
     "$HOME/.config/zsh/.zcompdump*"
     "$HOME/.config/rices/.active"
+    "$HOME/.config/rices/.links"
     "$HOME/.config/gtk-3.0/bookmarks"
     "$HOME/.config/rgb/venv/*"
     "$HOME/.config/rgb/active"

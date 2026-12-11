@@ -68,3 +68,6 @@ Vampire_Survivors*
 # KDE leftovers from apps run outside Plasma
 dolphinrc
 trashrc
+
+# Holds only settings.ini, symlinked from the active rice (rices/<name>/config/)
+gtk-4.0

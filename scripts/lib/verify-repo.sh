@@ -66,6 +66,44 @@ for s in scripts/0*.sh; do
     head -n3 "$s" | grep -q 'set -euo pipefail' || error "$s missing 'set -euo pipefail'"
 done
 
+log "Checking every rice (config/rices/README.md)..."
+# Live paths the base dotfiles deploy, so a rice's config/ can't claim one:
+# update.sh copies through a symlink and would overwrite the rice's file.
+declare -A base_dest=()
+for entry in "${DOTFILE_DIRS[@]}"; do
+    src="$(dotfile_src "$entry")"
+    while IFS= read -r f; do
+        base_dest["$(dotfile_dest "$entry")/$f"]=1
+    done < <(git ls-files -- "config/$src" | sed "s|^config/$src/||")
+done
+for entry in "${DOTFILE_FILES[@]}"; do
+    base_dest["$(dotfile_dest "$entry")"]=1
+done
+for rice in config/rices/*/; do
+    rice="${rice%/}"
+    name="${rice##*/}"
+    [[ "$name" == scripts ]] && continue
+    [[ -f "$rice/theme.json" ]]    || { error "$rice has no theme.json"; continue; }
+    [[ -f "$rice/wallpaper.png" ]] || error "$rice has no wallpaper.png"
+    jq empty "$rice/theme.json" 2>/dev/null || error "$rice/theme.json is not valid JSON"
+    [[ -e "$rice/apply.sh" && ! -x "$rice/apply.sh" ]] && error "$rice/apply.sh is not executable"
+    if [[ -d "$rice/templates" ]]; then
+        for t in "$rice"/templates/*; do
+            case "${t##*/}" in
+                gtk-template.css|libadwaita.css|hyprlock.conf.template|rice.css.tpl) ;;
+                *) error "$t: no generator reads this template name" ;;
+            esac
+        done
+    fi
+    if [[ -d "$rice/config" ]]; then
+        while IFS= read -r -d '' f; do
+            live="$HOME/.config/${f#"$rice"/config/}"
+            [[ -n "${base_dest[$live]:-}" ]] \
+                && error "$f collides with a base dotfile deployed to $live (scripts/lib/dotfiles.sh)"
+        done < <(find "$rice/config" -type f -print0)
+    fi
+done
+
 if [[ "$fail" -ne 0 ]]; then
     log "FAILED — fix the above before committing."
     exit 1

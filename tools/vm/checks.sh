@@ -35,6 +35,21 @@ theme_is_rice_symlink() {
         && jq empty "$t"
 }
 
+gtk_theme_generated() {
+    local r
+    r="$(cat "$HOME/.config/rices/.active")"
+    [[ -s "$HOME/.local/share/themes/Rice-$r/gtk-3.0/gtk.css" && -s "$HOME/.local/share/themes/Rice-$r/gtk-4.0/gtk.css" ]]
+}
+
+settings_links_into_rice() {
+    local t="$HOME/.config/gtk-3.0/settings.ini"
+    [[ -L "$t" ]] && [[ "$(readlink -f "$t")" == "$HOME/.config/rices/"*/config/gtk-3.0/settings.ini ]]
+}
+
+sddm_follows_rice() {
+    [[ -L /usr/share/sddm/themes/retrowave/theme.conf && -s /var/lib/rice-sddm/theme.conf && -s /var/lib/rice-sddm/wallpaper.png ]]
+}
+
 active_rice_exists() {
     local r
     r="$(cat "$HOME/.config/rices/.active")"
@@ -109,7 +124,9 @@ check "active rice recorded"                       active_rice_exists
 check "kitty colors generated"                     test -s "$HOME/.config/kitty/colors-generated.conf"
 check "yazi theme generated"                       test -s "$HOME/.config/yazi/theme.toml"
 check "nvim colors generated"                      test -s "$HOME/.config/nvim/lua/theme-colors.lua"
-check "gtk css generated"                          test -s "$HOME/.config/gtk-3.0/gtk.css"
+check "gtk theme generated for the active rice"    gtk_theme_generated
+check "gtk settings.ini links into the rice"       settings_links_into_rice
+check "login screen reads the rice"                sddm_follows_rice
 check "rofi colors generated"                      test -s "$HOME/.config/rofi/colors/retrowave.rasi"
 check "dotfile manifest written"                   test -s "${XDG_STATE_HOME:-$HOME/.local/state}/camarena-arch-setup/managed-files"
 check "no .bak files left in ~/.config"            no_backups

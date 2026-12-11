@@ -89,7 +89,12 @@ json_edit() {
 # ---------------------------------------------------------------------------
 
 render_css() {
-  "$RENDER" "$MODS_DIR/rice.css.tpl" "$MODS_DIR/rice.css"
+  # The active rice's templates/rice.css.tpl wins over the shared one.
+  local tpl="$MODS_DIR/rice.css.tpl"
+  local own
+  own="$(dirname "$(readlink -f "$THEME_JSON")")/templates/rice.css.tpl"
+  [[ -f "$own" ]] && tpl="$own"
+  "$RENDER" "$tpl" "$MODS_DIR/rice.css"
 }
 
 # Vivaldi theme object, same schema as the themes Vivaldi exports.
@@ -129,7 +134,14 @@ render_darkreader() {
       scrollbarColor:             hex("fg_subtle"),
       selectionColor:             hex("cyan"),
       fontFamily: .font.family
-    }' "$THEME_JSON")"
+    }
+    # A light rice ("mode": "light") keeps sites light: Dark Reader in
+    # light mode, tinted with the rice palette instead of inverted.
+    + (if .mode == "light" then {
+        mode: 0,
+        lightSchemeBackgroundColor: hex("bg_dark"),
+        lightSchemeTextColor:       hex("fg")
+      } elif .mode == "dark" then {mode: 1} else {} end)' "$THEME_JSON")"
   defaults='{
     "mode": 1, "brightness": 100, "contrast": 100, "grayscale": 0, "sepia": 0,
     "useFont": false, "textStroke": 0, "engine": "dynamicTheme", "stylesheet": "",

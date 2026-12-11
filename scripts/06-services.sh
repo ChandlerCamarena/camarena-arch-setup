@@ -15,9 +15,17 @@ fi
 
 sudo mkdir -p "$SDDM_THEME_DEST"
 sudo cp -r "$SDDM_THEME_SRC"/* "$SDDM_THEME_DEST/"
-# Active rice's files (symlinks set up by 05), not the repo default
-sudo cp "$HOME/.config/hypr/theme.json" "$SDDM_THEME_DEST/theme.json"
-sudo cp "$HOME/.config/hypr/wallpapers/wallpaper.png" "$SDDM_THEME_DEST/wallpaper.png"
+
+# The active rice's look reaches the login screen through a folder you own
+# (rices/scripts/sddm-sync.sh writes it on every rice switch, no sudo):
+# the root-owned theme only links to it.
+SDDM_SHARED=/var/lib/rice-sddm
+sudo install -d -m 755 -o "$USER" -g "$(id -gn)" "$SDDM_SHARED"
+sudo ln -sfn "$SDDM_SHARED/theme.conf"    "$SDDM_THEME_DEST/theme.conf"
+sudo ln -sfn "$SDDM_SHARED/wallpaper.png" "$SDDM_THEME_DEST/wallpaper.png"
+# Left by the old copy-based deploy; the theme reads theme.conf now
+sudo rm -f "$SDDM_THEME_DEST/theme.json"
+bash "$HOME/.config/rices/scripts/sddm-sync.sh"
 
 sudo mkdir -p /etc/sddm.conf.d
 printf '[Theme]\nCurrent=retrowave\n' | sudo tee /etc/sddm.conf.d/theme.conf > /dev/null

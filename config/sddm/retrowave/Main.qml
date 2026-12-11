@@ -5,14 +5,27 @@ import "./components"
 Rectangle {
   id: root
 
-  property color bg          : "#0d0f1a"
-  property color surface     : "#1e2060"
-  property color coral       : "#e8505b"
-  property color purple      : "#9b6eb5"
-  property color fg          : "#c8cae8"
-  property color fg_dim      : "#8890b8"
-  property color success     : "#06afc7"
-  property color failure     : "#ff3fa4"
+  // Colors and font come from theme.conf, written from the active rice's
+  // theme.json by rices/scripts/sddm-sync.sh on every rice switch. INI
+  // treats "#" as a comment, so the file holds bare hex. The literals
+  // here are retrowave's, used only if theme.conf is missing a key.
+  function hex(v, fallback) { return v ? "#" + v : fallback }
+  property color bg          : hex(config.bg,      "#0d0f1a")
+  property color surface     : hex(config.surface, "#1e2060")
+  property color coral       : hex(config.accent,  "#e8505b")
+  property color purple      : hex(config.accent2, "#9b6eb5")
+  property color fg          : hex(config.fg,      "#c8cae8")
+  property color fg_dim      : hex(config.fg_dim,  "#8890b8")
+  property color success     : hex(config.success, "#06afc7")
+  property color failure     : hex(config.failure, "#ff3fa4")
+  property color field       : hex(config.field,   "#141729")
+  property color edge        : hex(config.border,  "#2e3280")
+  property color warn        : hex(config.warning, "#f0a050")
+  function alpha(c, a) { return Qt.rgba(c.r, c.g, c.b, a) }
+  // Light rices draw dark text, which vanishes on a dark wallpaper: they
+  // get a backdrop behind the text that sits straight on the wallpaper.
+  readonly property real backdrop: config.backdrop ? Number(config.backdrop) : 0
+  property string fontFamily : config.font ? config.font : "Departure Mono"
 
   readonly property int unit : 64
 
@@ -21,28 +34,6 @@ Rectangle {
 
   TextConstants { id: textConstants }
 
-  function loadTheme() {
-    var xhr = new XMLHttpRequest()
-    xhr.open("GET", "theme.json")
-    xhr.onreadystatechange = function() {
-      if (xhr.readyState === XMLHttpRequest.DONE) {
-        try {
-          var t = JSON.parse(xhr.responseText).colors
-          bg      = "#" + t.bg_dark
-          surface = "#" + t.bg
-          coral   = "#" + t.coral
-          purple  = "#" + t.purple
-          fg      = "#" + t.fg
-          fg_dim  = "#" + t.fg_dim
-          success = "#" + t.cyan
-          failure = "#" + t.error
-        } catch (e) {
-          console.log("theme.json read failed, using built-in fallback colors: " + e)
-        }
-      }
-    }
-    xhr.send()
-  }
 
   Connections {
     target: sddm
@@ -82,7 +73,7 @@ Rectangle {
     anchors.rightMargin: parent.width * 0.08
     anchors.verticalCenter: parent.verticalCenter
 
-    color  : Qt.rgba(0.05, 0.06, 0.10, 0.88)
+    color  : alpha(bg, 0.88)
     radius : 4
     border.color: coral
     border.width: 1
@@ -94,7 +85,7 @@ Rectangle {
       anchors.margins: 16
       text: textConstants.userName
       color: fg_dim
-      font.family: "Departure Mono"
+      font.family: root.fontFamily
       font.pixelSize: 14
     }
 
@@ -106,13 +97,13 @@ Rectangle {
       anchors.margins: 16
       height: unit * 0.75
 
-      color      : Qt.rgba(0.08, 0.09, 0.16, 0.9)
-      borderColor: Qt.rgba(0.18, 0.20, 0.50, 0.8)
+      color      : alpha(field, 0.9)
+      borderColor: alpha(edge, 0.8)
       focusColor : coral
       hoverColor : purple
       textColor  : fg
 
-      font.family   : "Departure Mono"
+      font.family   : root.fontFamily
       font.pixelSize: 16
 
       KeyNavigation.tab: password_field
@@ -125,7 +116,7 @@ Rectangle {
       anchors.margins: 16
       text: textConstants.password
       color: fg_dim
-      font.family: "Departure Mono"
+      font.family: root.fontFamily
       font.pixelSize: 14
     }
 
@@ -137,8 +128,8 @@ Rectangle {
       anchors.margins: 16
       height: unit * 0.75
 
-      color      : Qt.rgba(0.08, 0.09, 0.16, 0.9)
-      borderColor: Qt.rgba(0.18, 0.20, 0.50, 0.8)
+      color      : alpha(field, 0.9)
+      borderColor: alpha(edge, 0.8)
       focusColor : coral
       hoverColor : purple
       textColor  : fg
@@ -149,7 +140,7 @@ Rectangle {
       tooltipFG: fg
       tooltipBG: surface
 
-      font.family   : "Departure Mono"
+      font.family   : root.fontFamily
       font.pixelSize: 16
 
       KeyNavigation.tab: login_btn
@@ -172,13 +163,13 @@ Rectangle {
 
       text     : textConstants.login
       color    : coral
-      textColor: "#0d0f1a"
+      textColor: bg
 
       borderColor : coral
       pressedColor: purple
       activeColor : coral
 
-      font.family   : "Departure Mono"
+      font.family   : root.fontFamily
       font.pixelSize: 16
       font.weight   : Font.DemiBold
 
@@ -207,14 +198,14 @@ Rectangle {
     model: sessionModel
     index: sessionModel.lastIndex
 
-    color      : Qt.rgba(0.05, 0.06, 0.10, 0.85)
-    borderColor: Qt.rgba(0.18, 0.20, 0.50, 0.5)
+    color      : alpha(bg, 0.85)
+    borderColor: alpha(edge, 0.5)
     focusColor : coral
     hoverColor : purple
     textColor  : fg
     menuColor  : surface
 
-    font.family   : "Departure Mono"
+    font.family   : root.fontFamily
     font.pixelSize: 13
 
     arrowIcon : "images/ic_arrow_drop_down_white_24px.svg"
@@ -223,7 +214,16 @@ Rectangle {
     KeyNavigation.tab: login_btn
   }
 
+  Rectangle {
+    visible: root.backdrop > 0
+    anchors.fill: power_row
+    anchors.margins: -8
+    radius: 8
+    color: alpha(bg, root.backdrop)
+  }
+
   Row {
+    id: power_row
     anchors.bottom: parent.bottom
     anchors.right: parent.right
     anchors.margins: 24
@@ -233,13 +233,13 @@ Rectangle {
       height: unit * 0.6
       width : unit * 3
 
-      font.family: "Departure Mono"
+      font.family: root.fontFamily
       label      : textConstants.reboot
       labelColor : fg
       icon       : "images/ic_refresh_white_24px.svg"
       iconColor  : fg_dim
-      hoverIconColor  : "#f0a050"
-      hoverLabelColor : "#f0a050"
+      hoverIconColor  : warn
+      hoverLabelColor : warn
 
       onClicked: sddm.reboot()
     }
@@ -248,7 +248,7 @@ Rectangle {
       height: unit * 0.6
       width : unit * 3
 
-      font.family: "Departure Mono"
+      font.family: root.fontFamily
       label      : textConstants.shutdown
       labelColor : fg
       icon       : "images/ic_power_settings_new_white_24px.svg"
@@ -260,6 +260,17 @@ Rectangle {
     }
   }
 
+  Rectangle {
+    visible: root.backdrop > 0
+    anchors.fill: prompt_txt
+    anchors.leftMargin: -10
+    anchors.rightMargin: -10
+    anchors.topMargin: -4
+    anchors.bottomMargin: -4
+    radius: 6
+    color: alpha(bg, root.backdrop)
+  }
+
   Text {
     id: prompt_txt
     anchors.horizontalCenter: login_box.horizontalCenter
@@ -267,7 +278,7 @@ Rectangle {
     anchors.bottomMargin: 12
     text : textConstants.prompt
     color: fg_dim
-    font.family   : "Departure Mono"
+    font.family   : root.fontFamily
     font.pixelSize: 14
 
     SequentialAnimation on color {
@@ -283,7 +294,6 @@ Rectangle {
   }
 
   Component.onCompleted: {
-    loadTheme()
     if (username_field.text === "")
       username_field.focus = true
     else

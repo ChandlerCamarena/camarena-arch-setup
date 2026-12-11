@@ -11,6 +11,7 @@ hl.on("hyprland.start", function()
   -- session (and hyprctl) actually exists. monitors.lua's
   -- monitor.added/removed hooks keep it in sync after this.
   hl.exec_cmd("bash ~/.config/hypr/scripts/generation/generate-hyprlock.sh >/tmp/generate-hyprlock.log 2>&1")
+  hl.exec_cmd("bash ~/.config/rices/scripts/session-start.sh")
   -- Clipboard backend
   hl.exec_cmd("wl-paste --type text --watch cliphist store")
   hl.exec_cmd("wl-paste --type image --watch cliphist store")
