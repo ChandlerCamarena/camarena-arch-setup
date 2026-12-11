@@ -248,7 +248,7 @@ ShellRoot {
                         unit: "%"
                         history: sysStats.cpuHistory
                         tick: sysStats.historyTick
-                        lineColorHex: "06afc7"
+                        lineColorHex: Modules.Theme.colors.cyan ?? "06afc7"
                         minValue: 0
                         maxValue: 100
                         panelWidth: 600
@@ -301,7 +301,7 @@ ShellRoot {
                         unit: "%"
                         history: sysStats.ramHistory
                         tick: sysStats.historyTick
-                        lineColorHex: "9b6eb5"
+                        lineColorHex: Modules.Theme.colors.purple ?? "9b6eb5"
                         minValue: 0
                         maxValue: 100
                         panelWidth: 600
@@ -357,7 +357,7 @@ ShellRoot {
                         unit: "%"
                         history: sysStats.gpuHistory
                         tick: sysStats.historyTick
-                        lineColorHex: "e8505b"
+                        lineColorHex: Modules.Theme.colors.coral ?? "e8505b"
                         minValue: 0
                         maxValue: 100
                         panelWidth: 600
@@ -399,8 +399,8 @@ ShellRoot {
                         historySecondary: sysStats.netTxHistory
                         secondaryLabel: "UP"
                         tick: sysStats.historyTick
-                        lineColorHex: "06afc7"
-                        lineColorSecondaryHex: "e8505b"
+                        lineColorHex: Modules.Theme.colors.cyan ?? "06afc7"
+                        lineColorSecondaryHex: Modules.Theme.colors.coral ?? "e8505b"
                         autoScale: true
                         panelWidth: 600
                         seriesFillAlpha: 0.5

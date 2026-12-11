@@ -5,6 +5,17 @@ OUT="$HOME/.config/kitty/colors-generated.conf"
 
 c() { jq -r ".colors.$1" "$THEME"; }
 
+# A rice with an "ansi" block (light rices need a real 16-color table,
+# the palette-derived mapping below assumes a dark background) gets it
+# written out verbatim.
+if jq -e '.ansi' "$THEME" >/dev/null; then
+  jq -r '.ansi | to_entries[] | "\(.key | . + (" " * (22 - length))) #\(.value)"' "$THEME" > "$OUT"
+  opacity=$(jq -r '.terminal_opacity // empty' "$THEME")
+  [[ -n "$opacity" ]] && echo "background_opacity     $opacity" >> "$OUT"
+  echo "font_family            $(jq -r '.font.family' "$THEME")" >> "$OUT"
+  exit 0
+fi
+
 cat > "$OUT" << INNEREOF
 background            #$(c bg)
 foreground             #$(c fg)
@@ -25,3 +36,6 @@ color6                 #$(c cyan)
 color14                #$(c cyan)
 color7                 #$(c fg)
 INNEREOF
+
+# The rice's font, overriding kitty.conf's (this file is included after it).
+echo "font_family            $(jq -r '.font.family' "$THEME")" >> "$OUT"

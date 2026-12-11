@@ -49,7 +49,7 @@ message {
 textbox {
     background-color:            transparent;
     text-color:                  var(selected);
-    font:                        "Departure Mono 13";
+    font:                        @font-md;
     str:                         "POWER MENU";
     horizontal-align:            0.5;
     vertical-align:              0.5;
@@ -103,5 +103,5 @@ element-text {
     cursor:                      inherit;
     vertical-align:              0.5;
     horizontal-align:            0.0;
-    font:                        "Departure Mono 14";
+    font:                        @font-lg;
 }

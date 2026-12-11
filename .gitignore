@@ -26,6 +26,7 @@ config/nvim/lua/theme-colors.lua
 config/gtk-3.0/gtk.css
 config/hypr/hyprlock.conf
 config/rofi/colors/retrowave.rasi
+config/rofi/colors/fonts.rasi
 
 # Vivaldi rice (config/hypr/scripts/vivaldi/vivaldi-rice.sh): generated
 # outputs, a private Dark Reader export with per-site lists, and the

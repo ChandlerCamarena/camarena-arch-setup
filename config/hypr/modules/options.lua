@@ -21,9 +21,9 @@ hl.config({
   -- GENERAL
   -- --------------------------------------------------------
   general = {
-    gaps_in      = 2,
-    gaps_out     = 2,
-    border_size  = 3,
+    gaps_in      = theme.hypr("gaps_in", 2),
+    gaps_out     = theme.hypr("gaps_out", 2),
+    border_size  = theme.hypr("border_size", 3),
 
     ["col.active_border"]   = theme.border_active,
     ["col.inactive_border"] = theme.border_inactive,
@@ -38,23 +38,23 @@ hl.config({
   -- DECORATION
   -- --------------------------------------------------------
   decoration = {
-    rounding       = 4,
+    rounding       = theme.hypr("rounding", 4),
     rounding_power = 2,
 
     active_opacity   = 1.0,
-    inactive_opacity = 0.85,
+    inactive_opacity = theme.hypr("inactive_opacity", 0.85),
 
     shadow = {
       enabled      = true,
-      range        = 6,
-      render_power = 4,
+      range        = theme.hypr("shadow_range", 6),
+      render_power = theme.hypr("shadow_render_power", 4),
       color        = theme.shadow,
     },
 
     blur = {
       enabled   = true,
-      size      = 2,
-      passes    = 1,
+      size      = theme.hypr("blur_size", 2),
+      passes    = theme.hypr("blur_passes", 1),
       vibrancy  = 0.1,
     },
   },

@@ -209,7 +209,7 @@ Item {
                         // 4 horizontal lines at 20/40/60/80% of height,
                         // regardless of data scale, purely dividing
                         // the drawing area into 5 even bands.
-                        ctx.strokeStyle = "#555880"
+                        ctx.strokeStyle = "#" + (Modules.Theme.colors.fg_subtle ?? "555880")
                         ctx.lineWidth = 1
                         for (let pct = 20; pct <= 80; pct += 20) {
                             const y = Math.round(height * (1 - pct / 100)) + 0.5

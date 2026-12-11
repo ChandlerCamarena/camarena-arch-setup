@@ -1,7 +1,6 @@
 /**
  * Fonts
- * Departure Mono -- retrowave terminal aesthetic
+ * Generated from the active rice's theme.json by generate-rofi.sh
+ * (font, font-md, font-lg).
  **/
-* {
-    font: "Departure Mono 11";
-}
+@import "~/.config/rofi/colors/fonts.rasi"

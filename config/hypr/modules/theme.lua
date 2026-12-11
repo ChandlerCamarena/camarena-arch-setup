@@ -174,6 +174,17 @@ M.bevel  = data.bevel
 M.layout = data.layout
 M.font   = data.font
 
+-- Optional per-rice window decoration overrides (theme.json "hypr").
+-- options.lua falls back to its own defaults for any missing key, so a
+-- rice without this block (retrowave) keeps its original look.
+-- jq emits strings, so every value is cast with tonumber().
+local hy = data.hypr or {}
+function M.hypr(key, default)
+  local v = tonumber(hy[key])
+  if v == nil then return default end
+  return v
+end
+
 -- --------------------------------------------------------
 -- TERMINAL OPACITY
 -- jq emits this as a string ("0.85"), cast back to a Lua number

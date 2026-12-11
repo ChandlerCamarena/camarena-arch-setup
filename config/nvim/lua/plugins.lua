@@ -10,7 +10,7 @@ require("lazy").setup({
     priority = 1000,
     config = function()
       require("tokyonight").setup({
-        style = "night",
+        style = theme.mode == "light" and "day" or "night",
         transparent = true,
         terminal_colors = true,
         styles = {
